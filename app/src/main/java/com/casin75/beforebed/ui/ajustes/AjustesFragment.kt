@@ -76,6 +76,7 @@ class AjustesFragment : Fragment() {
 
     private fun guardarAvisos(activado: Boolean) {
         prefs.avisosActivados = activado
+        NotificacionHelper.programar(requireContext())
         if (activado) {
             mensaje(R.string.ajustes_avisos_on)
         } else {
@@ -88,6 +89,7 @@ class AjustesFragment : Fragment() {
             prefs.horaAviso = hora
             prefs.minutoAviso = minuto
             mostrarHora()
+            NotificacionHelper.programar(requireContext())
             mensaje(R.string.ajustes_hora_guardada)
         }, prefs.horaAviso, prefs.minutoAviso, true)
         dialogo.show()

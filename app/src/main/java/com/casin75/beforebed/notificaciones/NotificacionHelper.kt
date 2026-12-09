@@ -12,13 +12,19 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
 import com.casin75.beforebed.BeforeBedApp
 import com.casin75.beforebed.MainActivity
 import com.casin75.beforebed.R
+import java.util.Calendar
+import java.util.concurrent.TimeUnit
 
 object NotificacionHelper {
 
     const val CANAL_ID = "aviso_nocturno"
+    const val TRABAJO_AVISO = "aviso_diario"
 
     fun crearCanal(context: Context) {
         val canal = NotificationChannel(
@@ -63,5 +69,37 @@ object NotificacionHelper {
 
         val prefs = (context.applicationContext as BeforeBedApp).prefs
         prefs.ultimoAvisoTimestamp = System.currentTimeMillis()
+    }
+
+    fun programar(context: Context) {
+        val prefs = (context.applicationContext as BeforeBedApp).prefs
+        val workManager = WorkManager.getInstance(context)
+
+        if (!prefs.avisosActivados) {
+            workManager.cancelUniqueWork(TRABAJO_AVISO)
+            return
+        }
+
+        val ahora = Calendar.getInstance()
+        val horaAviso = Calendar.getInstance()
+        horaAviso.set(Calendar.HOUR_OF_DAY, prefs.horaAviso)
+        horaAviso.set(Calendar.MINUTE, prefs.minutoAviso)
+        horaAviso.set(Calendar.SECOND, 0)
+
+        if (horaAviso.before(ahora)) {
+            horaAviso.add(Calendar.DAY_OF_MONTH, 1)
+        }
+
+        val espera = horaAviso.timeInMillis - ahora.timeInMillis
+
+        val trabajo = PeriodicWorkRequestBuilder<AvisoWorker>(1, TimeUnit.DAYS)
+            .setInitialDelay(espera, TimeUnit.MILLISECONDS)
+            .build()
+
+        workManager.enqueueUniquePeriodicWork(
+            TRABAJO_AVISO,
+            ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
+            trabajo
+        )
     }
 }
