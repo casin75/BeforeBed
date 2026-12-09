@@ -2,20 +2,18 @@ package com.casin75.beforebed.ui.diario
 
 import android.net.Uri
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.TextView
 import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.casin75.beforebed.BeforeBedApp
 import com.casin75.beforebed.R
 import com.casin75.beforebed.data.model.EntradaConRespuestas
+import com.casin75.beforebed.databinding.DetalleDialogoBorrarBinding
+import com.casin75.beforebed.databinding.DetalleItemRespuestaBinding
 import com.casin75.beforebed.databinding.FragmentDetalleBinding
 import com.casin75.beforebed.ui.diario.adapter.EntradaAdapter
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -23,10 +21,10 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 /**
- * Pantalla: DetalleFragment
+ * Pantalla: DetalleFragment (diseño del Figma "04 · Detalle")
  * Responsable: Carlos Castillo Parras
  *  - Muestra una entrada con sus respuestas: repository.obtenerDetalle(entradaId).
- *  - Botón borrar con AlertDialog de confirmación.
+ *  - Botón borrar con un AlertDialog personalizado de confirmación (Figma "05 · Confirmar borrado").
  */
 class DetalleFragment : Fragment() {
 
@@ -51,6 +49,7 @@ class DetalleFragment : Fragment() {
         // Id de la entrada que nos pasa el Diario
         val entradaId = requireArguments().getLong("entradaId")
 
+        binding.btnAtras.setOnClickListener { findNavController().navigateUp() }
         binding.btnBorrar.setOnClickListener { confirmarBorrado() }
 
         // Leer de Room siempre en una corrutina (nunca en el hilo principal)
@@ -74,37 +73,20 @@ class DetalleFragment : Fragment() {
         val entrada = datos.entrada
 
         binding.tvFecha.text = EntradaAdapter.formatearFecha(entrada.timestamp)
-        binding.tvEstado.setText(if (entrada.aTiempo) R.string.detalle_a_tiempo else R.string.detalle_tarde)
+        binding.tvTarde.visibility = if (entrada.aTiempo) View.GONE else View.VISIBLE
         binding.ratingAnimo.rating = entrada.animo.toFloat()
         mostrarFoto(entrada.rutaFoto)
 
-        // Una pareja pregunta + respuesta por cada respuesta guardada
+        // Una fila "01 ¿Pregunta?" + respuesta por cada respuesta guardada
         binding.contenedorRespuestas.removeAllViews()
-        datos.respuestas.sortedBy { it.preguntaId }.forEach { respuesta ->
-            val textoPregunta = preguntas[respuesta.preguntaId] ?: getString(R.string.detalle_pregunta)
-            binding.contenedorRespuestas.addView(crearTexto(textoPregunta, esPregunta = true))
-            binding.contenedorRespuestas.addView(crearTexto(respuesta.texto, esPregunta = false))
+        datos.respuestas.sortedBy { it.preguntaId }.forEachIndexed { indice, respuesta ->
+            val fila = DetalleItemRespuestaBinding.inflate(layoutInflater, binding.contenedorRespuestas, false)
+            fila.separador.visibility = if (indice == 0) View.GONE else View.VISIBLE
+            fila.tvNumero.text = String.format("%02d", indice + 1)
+            fila.tvPregunta.text = preguntas[respuesta.preguntaId] ?: getString(R.string.detalle_pregunta)
+            fila.tvRespuesta.text = respuesta.texto
+            binding.contenedorRespuestas.addView(fila.root)
         }
-    }
-
-    /** Crea un TextView para una pregunta (pequeño y de color) o para una respuesta (normal). */
-    private fun crearTexto(texto: String, esPregunta: Boolean): TextView {
-        val tv = TextView(requireContext())
-        tv.text = texto
-        val margenArriba = if (esPregunta) 20 else 4
-        tv.layoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { topMargin = dp(margenArriba) }
-
-        if (esPregunta) {
-            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.noche_primario))
-        } else {
-            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-            tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.noche_texto))
-        }
-        return tv
     }
 
     /** Muestra la foto si existe. Vale tanto una ruta de fichero como un "content://...". */
@@ -132,25 +114,34 @@ class DetalleFragment : Fragment() {
         }
     }
 
-    /** AlertDialog: pide confirmación antes de borrar. */
+    /**
+     * AlertDialog personalizado: papelera, título, "La entrada del lunes, 7 dic se borrará..."
+     * y los botones Cancelar / Borrar (layout detalle_dialogo_borrar.xml).
+     */
     private fun confirmarBorrado() {
         val entrada = detalle?.entrada ?: return
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.detalle_confirmar_titulo)
-            .setMessage(R.string.detalle_confirmar_mensaje)
-            .setNegativeButton(R.string.detalle_cancelar, null)
-            .setPositiveButton(R.string.detalle_confirmar_borrar) { _, _ ->
-                viewLifecycleOwner.lifecycleScope.launch {
-                    // Al borrar la entrada, sus respuestas se borran solas (CASCADE)
-                    repository.borrar(entrada)
-                    Toast.makeText(requireContext(), R.string.detalle_borrada, Toast.LENGTH_SHORT).show()
-                    findNavController().navigateUp()
-                }
-            }
-            .show()
-    }
+        val vista = DetalleDialogoBorrarBinding.inflate(layoutInflater)
+        vista.tvMensaje.text = getString(
+            R.string.detalle_confirmar_mensaje,
+            EntradaAdapter.formatearFecha(entrada.timestamp).lowercase()
+        )
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density).toInt()
+        val dialogo = MaterialAlertDialogBuilder(requireContext())
+            .setView(vista.root)
+            .create()
+
+        vista.btnCancelar.setOnClickListener { dialogo.dismiss() }
+        vista.btnConfirmar.setOnClickListener {
+            dialogo.dismiss()
+            viewLifecycleOwner.lifecycleScope.launch {
+                // Al borrar la entrada, sus respuestas se borran solas (CASCADE)
+                repository.borrar(entrada)
+                Toast.makeText(requireContext(), R.string.detalle_borrada, Toast.LENGTH_SHORT).show()
+                findNavController().navigateUp()
+            }
+        }
+        dialogo.show()
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()
