@@ -72,14 +72,15 @@ class EntradaAdapter(
 
     companion object {
         private val FORMATO = DateTimeFormatter.ofPattern(
-            "EEEE d 'de' MMMM · HH:mm", Locale.forLanguageTag("es-ES")
+            "EEEE, d MMM", Locale.forLanguageTag("es-ES")
         )
 
-        /** 1765318440000 → "martes 9 de diciembre · 23:14" */
+        /** 1765318440000 → "Lunes, 7 dic" (como en el Figma) */
         fun formatearFecha(timestamp: Long): String =
             Instant.ofEpochMilli(timestamp)
                 .atZone(ZoneId.systemDefault())
                 .format(FORMATO)
+                .replace(".", "")              // algunos móviles escriben "dic."
                 .replaceFirstChar { it.uppercase() }
     }
 }
