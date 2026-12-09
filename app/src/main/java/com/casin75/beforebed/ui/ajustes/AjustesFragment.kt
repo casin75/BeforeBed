@@ -1,5 +1,6 @@
 package com.casin75.beforebed.ui.ajustes
 
+import android.Manifest
 import android.app.TimePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,12 +8,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.casin75.beforebed.BeforeBedApp
 import com.casin75.beforebed.R
 import com.casin75.beforebed.data.prefs.PrefsManager
 import com.casin75.beforebed.databinding.FragmentAjustesBinding
+import com.casin75.beforebed.notificaciones.NotificacionHelper
 
 class AjustesFragment : Fragment() {
 
@@ -20,6 +23,17 @@ class AjustesFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var prefs: PrefsManager
+
+    private val pedirPermiso =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
+            if (concedido) {
+                binding.switchAvisos.isChecked = true
+                guardarAvisos(true)
+            } else {
+                binding.switchAvisos.isChecked = false
+                mensaje(R.string.ajustes_sin_permiso)
+            }
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -33,12 +47,18 @@ class AjustesFragment : Fragment() {
 
         prefs = (requireActivity().application as BeforeBedApp).prefs
 
-        binding.switchAvisos.isChecked = prefs.avisosActivados
+        binding.switchAvisos.isChecked =
+            prefs.avisosActivados && NotificacionHelper.tienePermiso(requireContext())
         mostrarHora()
         mostrarNombre()
 
         binding.switchAvisos.setOnClickListener {
-            guardarAvisos(binding.switchAvisos.isChecked)
+            val activado = binding.switchAvisos.isChecked
+            if (activado && !NotificacionHelper.tienePermiso(requireContext())) {
+                pedirPermiso.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                guardarAvisos(activado)
+            }
         }
 
         binding.btnHora.setOnClickListener {
@@ -47,6 +67,10 @@ class AjustesFragment : Fragment() {
 
         binding.btnNombre.setOnClickListener {
             cambiarNombre()
+        }
+
+        binding.btnProbar.setOnClickListener {
+            probarAviso()
         }
     }
 
@@ -89,6 +113,14 @@ class AjustesFragment : Fragment() {
             }
             .setNegativeButton(R.string.ajustes_cancelar, null)
             .show()
+    }
+
+    private fun probarAviso() {
+        if (NotificacionHelper.tienePermiso(requireContext())) {
+            NotificacionHelper.mostrarAviso(requireContext())
+        } else {
+            pedirPermiso.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     private fun mostrarHora() {
