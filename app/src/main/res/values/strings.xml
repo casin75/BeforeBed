@@ -47,4 +47,10 @@
     <string name="ajustes_avisos_off">Avisos desactivados</string>
 
     <string name="ajustes_hora_guardada">Hora guardada</string>
+
+    <string name="ajustes_hint_nombre">Escribe tu nombre</string>
+    <string name="ajustes_guardar">Guardar</string>
+    <string name="ajustes_cancelar">Cancelar</string>
+    <string name="ajustes_nombre_guardado">Nombre guardado</string>
+    <string name="ajustes_nombre_vacio">El nombre no puede estar vacío</string>
 </resources>
