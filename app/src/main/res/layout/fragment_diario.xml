@@ -1,61 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla Diario: lista de todas las entradas + botón para ir a un día concreto -->
+<!-- Pantalla Diario (Figma "03 · Diario"): título + botón calendario, mes, lista de entradas -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingHorizontal="16dp"
-    android:paddingTop="24dp">
+    android:paddingHorizontal="20dp"
+    android:paddingTop="20dp">
 
     <TextView
         android:id="@+id/tvTitulo"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="@string/diario_titulo"
-        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+        android:textColor="@color/noche_texto"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/btnIrADia"
         app:layout_constraintEnd_toStartOf="@id/btnIrADia"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="@id/btnIrADia" />
 
-    <!-- Abre el DatePickerDialog -->
+    <!-- Botón calendario: abre el DatePickerDialog para ir a un día -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnIrADia"
-        style="@style/Widget.Material3.Button.TonalButton"
+        style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:contentDescription="@string/diario_ir_a_dia"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        app:backgroundTint="@color/noche_superficie"
+        app:icon="@drawable/diario_ic_calendario"
+        app:iconSize="20dp"
+        app:iconTint="@color/noche_texto"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium" />
+
+    <!-- Mes actual en pequeño: "DICIEMBRE" -->
+    <TextView
+        android:id="@+id/tvMes"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/diario_ir_a_dia"
-        app:icon="@drawable/ic_diario"
-        app:layout_constraintBottom_toBottomOf="@id/tvTitulo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tvTitulo" />
+        android:layout_marginTop="18dp"
+        android:letterSpacing="0.12"
+        android:textColor="@color/noche_primario"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitulo" />
 
-    <!-- Solo se ve cuando hay un día elegido: "Entradas del 9 de diciembre" + Ver todo -->
+    <TextView
+        android:id="@+id/tvSubtitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/diario_subtitulo"
+        android:textColor="@color/noche_texto_suave"
+        android:textSize="13sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvMes" />
+
+    <!-- Solo se ve cuando hay un día elegido: "Entradas del 7 de diciembre" + Ver todo -->
     <LinearLayout
         android:id="@+id/filaFiltro"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitulo">
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitulo">
 
         <TextView
             android:id="@+id/tvFiltro"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="@color/noche_texto_suave" />
+            android:textColor="@color/noche_texto"
+            android:textSize="13sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnVerTodo"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/diario_ver_todo" />
+            android:text="@string/diario_ver_todo"
+            android:textColor="@color/noche_primario" />
     </LinearLayout>
 
     <!-- Lista de entradas (cada fila es item_entrada.xml) -->
@@ -63,7 +98,7 @@
         android:id="@+id/rvEntradas"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="16dp"
         android:clipToPadding="false"
         android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -78,8 +113,8 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/diario_vacio"
-        android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textColor="@color/noche_texto_suave"
+        android:textSize="15sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
