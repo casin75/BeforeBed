@@ -61,6 +61,9 @@ class DiarioFragment : Fragment() {
         binding.rvEntradas.layoutManager = LinearLayoutManager(requireContext())
         binding.rvEntradas.adapter = adapter
 
+        // Mes actual en pequeño encima de "Tus noches, una a una.": "DICIEMBRE"
+        binding.tvMes.text = LocalDate.now().format(FORMATO_MES).uppercase()
+
         // Cada vez que cambian las entradas en la base de datos, se vuelve a pintar la lista
         repository.entradas.observe(viewLifecycleOwner) { lista ->
             todas = lista
@@ -140,6 +143,8 @@ class DiarioFragment : Fragment() {
     }
 
     companion object {
-        private val FORMATO_DIA = DateTimeFormatter.ofPattern("d 'de' MMMM", Locale.forLanguageTag("es-ES"))
+        private val ES = Locale.forLanguageTag("es-ES")
+        private val FORMATO_DIA = DateTimeFormatter.ofPattern("d 'de' MMMM", ES)
+        private val FORMATO_MES = DateTimeFormatter.ofPattern("LLLL", ES)
     }
 }
