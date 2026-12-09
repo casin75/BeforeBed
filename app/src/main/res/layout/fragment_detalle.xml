@@ -1,20 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla Detalle: aquí diseña su responsable -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Pantalla Detalle: una entrada completa con sus respuestas, su ánimo, su foto y el botón de borrar -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp">
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvTitulo"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/detalle_titulo"
-        android:textAppearance="?attr/textAppearanceHeadlineMedium"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/detalle_titulo"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+        <!-- Fecha y hora de la entrada -->
+        <TextView
+            android:id="@+id/tvFecha"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="@color/noche_primario" />
+
+        <!-- "A tiempo" o "Respondida tarde" -->
+        <TextView
+            android:id="@+id/tvEstado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/noche_texto_suave" />
+
+        <!-- Ánimo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/detalle_animo"
+            android:textAppearance="?attr/textAppearanceLabelLarge"
+            android:textColor="@color/noche_texto_suave" />
+
+        <RatingBar
+            android:id="@+id/ratingAnimo"
+            style="?android:attr/ratingBarStyleIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:isIndicator="true"
+            android:numStars="5"
+            android:progressTint="@color/noche_secundario"
+            android:stepSize="1" />
+
+        <!-- Foto de la noche (solo si la hay) -->
+        <ImageView
+            android:id="@+id/ivFoto"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="16dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/detalle_foto"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <!-- Aquí se añaden por código las preguntas con sus respuestas -->
+        <LinearLayout
+            android:id="@+id/contenedorRespuestas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+
+        <!-- Borrar (pide confirmación con un AlertDialog) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBorrar"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/detalle_borrar"
+            android:textColor="?attr/colorError"
+            app:strokeColor="?attr/colorError" />
+
+    </LinearLayout>
+</ScrollView>

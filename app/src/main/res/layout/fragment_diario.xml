@@ -1,20 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla Diario: aquí diseña su responsable -->
+<!-- Pantalla Diario: lista de todas las entradas + botón para ir a un día concreto -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp">
+    android:paddingHorizontal="16dp"
+    android:paddingTop="24dp">
 
     <TextView
         android:id="@+id/tvTitulo"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="@string/diario_titulo"
         android:textAppearance="?attr/textAppearanceHeadlineMedium"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnIrADia"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Abre el DatePickerDialog -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnIrADia"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/diario_ir_a_dia"
+        app:icon="@drawable/ic_diario"
+        app:layout_constraintBottom_toBottomOf="@id/tvTitulo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvTitulo" />
+
+    <!-- Solo se ve cuando hay un día elegido: "Entradas del 9 de diciembre" + Ver todo -->
+    <LinearLayout
+        android:id="@+id/filaFiltro"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitulo">
+
+        <TextView
+            android:id="@+id/tvFiltro"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/noche_texto_suave" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVerTodo"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/diario_ver_todo" />
+    </LinearLayout>
+
+    <!-- Lista de entradas (cada fila es item_entrada.xml) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvEntradas"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filaFiltro" />
+
+    <!-- Mensaje cuando no hay entradas -->
+    <TextView
+        android:id="@+id/tvVacio"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/diario_vacio"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="@color/noche_texto_suave"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filaFiltro" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
