@@ -1,0 +1,10 @@
+<resources>
+    <!-- Paleta nocturna "azul noche" -->
+    <color name="noche_fondo">#0B1026</color>
+    <color name="noche_superficie">#151B3B</color>
+    <color name="noche_primario">#8AA4FF</color>
+    <color name="noche_secundario">#F2C66D</color>   <!-- amarillo luna -->
+    <color name="noche_texto">#E8EAF6</color>
+    <color name="noche_texto_suave">#9FA6C8</color>
+    <color name="negro">#000000</color>
+</resources>

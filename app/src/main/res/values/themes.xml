@@ -1,0 +1,16 @@
+<resources>
+    <!-- Tema oscuro de la app (siempre en modo noche) -->
+    <style name="Theme.BeforeBed" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/noche_primario</item>
+        <item name="colorOnPrimary">@color/noche_fondo</item>
+        <item name="colorSecondary">@color/noche_secundario</item>
+        <item name="colorOnSecondary">@color/negro</item>
+        <item name="android:colorBackground">@color/noche_fondo</item>
+        <item name="colorSurface">@color/noche_superficie</item>
+        <item name="colorSurfaceContainer">@color/noche_superficie</item>
+        <item name="colorOnSurface">@color/noche_texto</item>
+        <item name="colorOnSurfaceVariant">@color/noche_texto_suave</item>
+        <item name="android:statusBarColor">@color/noche_fondo</item>
+        <item name="android:navigationBarColor">@color/noche_superficie</item>
+    </style>
+</resources>

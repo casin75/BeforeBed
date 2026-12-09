@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú inferior. IMPORTANTE: cada id coincide con un destino del nav_graph -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/inicioFragment"
+        android:icon="@drawable/ic_inicio"
+        android:title="@string/menu_inicio" />
+    <item
+        android:id="@+id/diarioFragment"
+        android:icon="@drawable/ic_diario"
+        android:title="@string/menu_diario" />
+    <item
+        android:id="@+id/ajustesFragment"
+        android:icon="@drawable/ic_ajustes"
+        android:title="@string/menu_ajustes" />
+</menu>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Before Bed</string>
+
+    <!-- Menú inferior -->
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_diario">Diario</string>
+    <string name="menu_ajustes">Ajustes</string>
+
+    <!-- Cada uno añade sus textos con SU prefijo: login_, inicio_, diario_, detalle_, ajustes_ -->
+
+    <!-- Login -->
+    <string name="login_titulo">Login</string>
+    <string name="login_hint_nombre">Tu nombre</string>
+
+    <!-- Inicio -->
+    <string name="inicio_titulo">Inicio</string>
+    <string name="inicio_saludo">Buenas noches, %1$s</string>
+
+    <!-- Diario -->
+    <string name="diario_titulo">Diario</string>
+    <string name="diario_vacio">Todavía no hay entradas</string>
+
+    <!-- Detalle -->
+    <string name="detalle_titulo">Detalle</string>
+    <string name="detalle_borrar">Borrar entrada</string>
+
+    <!-- Ajustes -->
+    <string name="ajustes_titulo">Ajustes</string>
+    <string name="ajustes_avisos">Recordatorio nocturno</string>
+</resources>
