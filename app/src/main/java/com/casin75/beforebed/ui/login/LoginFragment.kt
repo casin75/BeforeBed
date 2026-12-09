@@ -8,15 +8,19 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.casin75.beforebed.R
+import com.casin75.beforebed.data.prefs.PrefsManager
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
 
     private lateinit var etNombre: EditText
     private lateinit var etPin: EditText
     private lateinit var tvError: TextView
+    private lateinit var prefs: PrefsManager
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        prefs = PrefsManager(requireContext())
 
         etNombre = view.findViewById(R.id.etNombre)
         etPin = view.findViewById(R.id.etPin)
@@ -42,7 +46,14 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
 
         if (!datosValidos(nombre, pin)) return
 
-        // Los siguientes commits añadirán aquí: guardar, permiso y navegación
+        guardarUsuario(nombre, pin)
+
+        // Los siguientes commits añadirán aquí: permiso y navegación
+    }
+
+    private fun guardarUsuario(nombre: String, pin: String) {
+        prefs.nombre = nombre
+        prefs.pin = pin // queda vacío si el usuario no quiso PIN
     }
 
     private fun datosValidos(nombre: String, pin: String): Boolean {
