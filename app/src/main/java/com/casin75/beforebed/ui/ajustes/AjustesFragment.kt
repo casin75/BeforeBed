@@ -1,5 +1,6 @@
 package com.casin75.beforebed.ui.ajustes
 
+import android.app.TimePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -37,6 +38,10 @@ class AjustesFragment : Fragment() {
         binding.switchAvisos.setOnClickListener {
             guardarAvisos(binding.switchAvisos.isChecked)
         }
+
+        binding.btnHora.setOnClickListener {
+            elegirHora()
+        }
     }
 
     private fun guardarAvisos(activado: Boolean) {
@@ -46,6 +51,16 @@ class AjustesFragment : Fragment() {
         } else {
             mensaje(R.string.ajustes_avisos_off)
         }
+    }
+
+    private fun elegirHora() {
+        val dialogo = TimePickerDialog(requireContext(), { _, hora, minuto ->
+            prefs.horaAviso = hora
+            prefs.minutoAviso = minuto
+            mostrarHora()
+            mensaje(R.string.ajustes_hora_guardada)
+        }, prefs.horaAviso, prefs.minutoAviso, true)
+        dialogo.show()
     }
 
     private fun mostrarHora() {

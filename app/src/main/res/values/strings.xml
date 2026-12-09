@@ -45,4 +45,6 @@
 
     <string name="ajustes_avisos_on">Avisos activados</string>
     <string name="ajustes_avisos_off">Avisos desactivados</string>
+
+    <string name="ajustes_hora_guardada">Hora guardada</string>
 </resources>
