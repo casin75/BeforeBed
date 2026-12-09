@@ -35,4 +35,7 @@
     <string name="ajustes_nombre">Tu nombre:</string>
     <string name="ajustes_cambiar_nombre">Cambiar nombre</string>
     <string name="ajustes_probar">Probar aviso ahora</string>
+
+    <string name="ajustes_avisos_on">Avisos activados</string>
+    <string name="ajustes_avisos_off">Avisos desactivados</string>
 </resources>

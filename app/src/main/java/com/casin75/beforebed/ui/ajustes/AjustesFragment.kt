@@ -4,20 +4,19 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.casin75.beforebed.BeforeBedApp
+import com.casin75.beforebed.R
+import com.casin75.beforebed.data.prefs.PrefsManager
 import com.casin75.beforebed.databinding.FragmentAjustesBinding
 
-/**
- * Pantalla: AjustesFragment
- * Responsable: (por asignar)
- *  - Switch para activar/desactivar avisos y TimePickerDialog para la hora.
- *  - Guardar en PrefsManager.
- */
 class AjustesFragment : Fragment() {
 
-    // ViewBinding: _binding solo existe mientras la vista está creada
     private var _binding: FragmentAjustesBinding? = null
     private val binding get() = _binding!!
+
+    private lateinit var prefs: PrefsManager
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -28,7 +27,37 @@ class AjustesFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        // TODO: ajustes del aviso
+
+        prefs = (requireActivity().application as BeforeBedApp).prefs
+
+        binding.switchAvisos.isChecked = prefs.avisosActivados
+        mostrarHora()
+        mostrarNombre()
+
+        binding.switchAvisos.setOnClickListener {
+            guardarAvisos(binding.switchAvisos.isChecked)
+        }
+    }
+
+    private fun guardarAvisos(activado: Boolean) {
+        prefs.avisosActivados = activado
+        if (activado) {
+            mensaje(R.string.ajustes_avisos_on)
+        } else {
+            mensaje(R.string.ajustes_avisos_off)
+        }
+    }
+
+    private fun mostrarHora() {
+        binding.tvHora.text = String.format("%02d:%02d", prefs.horaAviso, prefs.minutoAviso)
+    }
+
+    private fun mostrarNombre() {
+        binding.tvNombre.text = prefs.nombre
+    }
+
+    private fun mensaje(texto: Int) {
+        Toast.makeText(requireContext(), texto, Toast.LENGTH_SHORT).show()
     }
 
     override fun onDestroyView() {
