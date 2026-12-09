@@ -9,8 +9,15 @@
     <!-- Cada uno añade sus textos con SU prefijo: login_, inicio_, diario_, detalle_, ajustes_ -->
 
     <!-- Login -->
-    <string name="login_titulo">Login</string>
+    <string name="login_marca">Before Bed</string>
+    <string name="login_titulo">Tu diario antes de dormir</string>
+    <string name="login_subtitulo">Tres preguntas para cerrar el día y quedarte con lo que importa.</string>
     <string name="login_hint_nombre">Tu nombre</string>
+    <string name="login_hint_pin">PIN de 4 dígitos (opcional)</string>
+    <string name="login_boton_empezar">Empezar</string>
+    <string name="login_pie">Un momento para ti, cada noche.</string>
+    <string name="login_error_nombre_vacio">Escribe tu nombre para continuar</string>
+    <string name="login_error_pin_invalido">El PIN debe tener 4 dígitos</string>
 
     <!-- Inicio -->
     <string name="inicio_titulo">Inicio</string>
