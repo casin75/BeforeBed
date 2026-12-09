@@ -26,10 +26,27 @@
     <!-- Diario -->
     <string name="diario_titulo">Diario</string>
     <string name="diario_vacio">Todavía no hay entradas</string>
+    <string name="diario_subtitulo">Tus noches, una a una.</string>
+    <string name="diario_sin_entradas_dia">Ese día no escribiste nada</string>
+    <string name="diario_ir_a_dia">Ir a un día</string>
+    <string name="diario_ver_todo">Ver todo</string>
+    <string name="diario_filtro">Entradas del %1$s</string>
+    <string name="diario_tarde">Tarde</string>
+    <string name="diario_sin_texto">(sin respuestas)</string>
 
     <!-- Detalle -->
     <string name="detalle_titulo">Detalle</string>
     <string name="detalle_borrar">Borrar entrada</string>
+    <string name="detalle_animo">¿Cómo te has sentido?</string>
+    <string name="detalle_atras">Volver al diario</string>
+    <string name="detalle_foto">Foto de la entrada</string>
+    <string name="detalle_pregunta">Pregunta</string>
+    <string name="detalle_confirmar_titulo">¿Borrar esta entrada?</string>
+    <string name="detalle_confirmar_mensaje">La entrada del %1$s se borrará de tu diario. No podrás recuperarla.</string>
+    <string name="detalle_confirmar_borrar">Borrar</string>
+    <string name="detalle_cancelar">Cancelar</string>
+    <string name="detalle_borrada">Entrada borrada</string>
+    <string name="detalle_no_encontrada">No se ha encontrado la entrada</string>
 
     <!-- Ajustes -->
     <string name="ajustes_titulo">Ajustes</string>

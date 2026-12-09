@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cuadradito rojizo detrás de la papelera del diálogo de borrar -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/detalle_coral_fondo" />
+    <corners android:radius="10dp" />
+</shape>
