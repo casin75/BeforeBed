@@ -1,5 +1,6 @@
 package com.casin75.beforebed.ui.diario
 
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +14,7 @@ import com.casin75.beforebed.databinding.DetalleItemRespuestaBinding
 import com.casin75.beforebed.databinding.FragmentDetalleBinding
 import com.casin75.beforebed.ui.diario.adapter.formatearFecha
 import kotlinx.coroutines.launch
+import java.io.File
 
 // Pantalla "Detalle": muestra una noche con sus respuestas y permite borrarla
 class DetalleFragment : Fragment() {
@@ -43,6 +45,13 @@ class DetalleFragment : Fragment() {
                 binding.tvTarde.visibility = View.GONE
             }
 
+            // Foto de la noche (solo si se hizo una y el archivo sigue existiendo)
+            val ruta = datos.entrada.rutaFoto
+            if (ruta != null && File(ruta).exists()) {
+                binding.ivFoto.setImageURI(Uri.fromFile(File(ruta)))
+                binding.ivFoto.visibility = View.VISIBLE
+            }
+
             // Una fila por cada respuesta
             for (respuesta in datos.respuestas) {
                 val fila = DetalleItemRespuestaBinding.inflate(layoutInflater, binding.contenedorRespuestas, false)
@@ -64,6 +73,7 @@ class DetalleFragment : Fragment() {
                     .setPositiveButton("Borrar") { _, _ ->
                         lifecycleScope.launch {
                             repository.borrar(datos.entrada)     // sus respuestas se borran solas (CASCADE)
+                            datos.entrada.rutaFoto?.let { File(it).delete() }   // y borramos su foto del móvil
                             findNavController().navigateUp()
                         }
                     }
