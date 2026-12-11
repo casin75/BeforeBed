@@ -4,7 +4,9 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -14,6 +16,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.casin75.beforebed.BeforeBedApp
+import com.casin75.beforebed.MainActivity
 import com.casin75.beforebed.R
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
@@ -36,10 +39,17 @@ object NotificacionHelper {
         val canal = NotificationChannel("aviso", context.getString(R.string.ajustes_avisos), NotificationManager.IMPORTANCE_DEFAULT)
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(canal)
 
+        // Qué pasa al tocar la notificación: abrir MainActivity (que empieza en Inicio)
+        val abrirApp = PendingIntent.getActivity(
+            context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+        )
+
         val notificacion = NotificationCompat.Builder(context, "aviso")
             .setSmallIcon(R.drawable.ic_ajustes_luna)
             .setContentTitle(context.getString(R.string.ajustes_notif_titulo))
             .setContentText(context.getString(R.string.ajustes_notif_texto))
+            .setContentIntent(abrirApp)   // al tocar el aviso se abre la app para responder
+            .setAutoCancel(true)          // y el aviso desaparece
             .build()
 
         NotificationManagerCompat.from(context).notify(1, notificacion)
