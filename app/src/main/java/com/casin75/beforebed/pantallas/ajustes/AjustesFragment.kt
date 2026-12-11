@@ -9,12 +9,14 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.navigation.NavOptions
+import androidx.navigation.fragment.findNavController
 import com.casin75.beforebed.BeforeBedApp
 import com.casin75.beforebed.R
 import com.casin75.beforebed.databinding.FragmentAjustesBinding
 import com.casin75.beforebed.notificaciones.Avisos
 
-// Pantalla "Ajustes": aviso de cada noche, su hora, modo oscuro y nombre
+// Pantalla "Ajustes": aviso de cada noche, su hora, modo oscuro, nombre y cerrar sesión
 class AjustesFragment : Fragment() {
 
     lateinit var binding: FragmentAjustesBinding
@@ -47,6 +49,7 @@ class AjustesFragment : Fragment() {
 
         binding.btnHora.setOnClickListener { elegirHora() }
         binding.btnNombre.setOnClickListener { cambiarNombre() }
+        binding.btnCerrarSesion.setOnClickListener { cerrarSesion() }
 
         // Ver el aviso ahora mismo
         binding.btnProbar.setOnClickListener {
@@ -83,6 +86,22 @@ class AjustesFragment : Fragment() {
                     app.prefs.nombre = nombre
                     mostrarDatos()
                 }
+            }
+            .setNegativeButton(R.string.ajustes_cancelar, null)
+            .show()
+    }
+
+    // AlertDialog de confirmación: se borra el nombre y se vuelve al Login
+    // ("¿Cómo quieres que te llame?"). Las noches del diario NO se borran.
+    fun cerrarSesion() {
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.ajustes_cerrar_sesion)
+            .setMessage(R.string.ajustes_cerrar_sesion_mensaje)
+            .setPositiveButton(R.string.ajustes_cerrar_sesion) { _, _ ->
+                app.prefs.nombre = ""
+                // Ir a Login quitando todas las pantallas de la pila (no se puede volver con "atrás")
+                val opciones = NavOptions.Builder().setPopUpTo(R.id.nav_graph, true).build()
+                findNavController().navigate(R.id.loginFragment, null, opciones)
             }
             .setNegativeButton(R.string.ajustes_cancelar, null)
             .show()
