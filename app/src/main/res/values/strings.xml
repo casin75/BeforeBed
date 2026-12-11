@@ -10,15 +10,8 @@
     <string name="login_marca">Before Bed</string>
     <string name="login_titulo">Tu diario antes de dormir</string>
     <string name="login_subtitulo">Tres preguntas para cerrar el día y quedarte con lo que importa.</string>
-    <string name="login_hint_email">Correo electrónico</string>
-    <string name="login_hint_password">Contraseña (mínimo 6 caracteres)</string>
     <string name="login_hint_nombre">¿Cómo quieres que te llame?</string>
-    <string name="login_boton_empezar">Crear cuenta</string>
-    <string name="login_boton_entrar">Entrar</string>
-    <string name="login_otra_cuenta">Crear otra cuenta</string>
-    <string name="login_error_email">Escribe un correo electrónico válido</string>
-    <string name="login_error_password">La contraseña tiene que tener al menos 6 caracteres</string>
-    <string name="login_error_credenciales">Correo o contraseña incorrectos</string>
+    <string name="login_boton_empezar">Empezar</string>
     <string name="login_error_nombre_vacio">Dinos cómo quieres que te llamemos</string>
 
     <!-- Inicio -->
@@ -79,6 +72,4 @@
     <string name="ajustes_notif_titulo">Es hora de Before Bed</string>
     <string name="ajustes_notif_texto">Responde tus 3 preguntas de hoy antes de dormir</string>
     <string name="ajustes_sin_permiso">Sin permiso no se pueden mostrar avisos</string>
-    <string name="ajustes_cerrar_sesion">Cerrar sesión</string>
-    <string name="ajustes_cerrar_sesion_mensaje">Tendrás que volver a entrar con tu correo y tu contraseña. Las noches de tu diario no se borran.</string>
 </resources>

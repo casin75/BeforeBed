@@ -23,10 +23,8 @@ class MainActivity : AppCompatActivity() {
         // Conecta el menú de abajo con las pantallas del nav_graph
         binding.bottomNav.setupWithNavController(navController)
 
-        // La app se dibuja de borde a borde (detrás de las barras del sistema).
-        // Arriba dejamos hueco para la barra de estado. Abajo, el menú se estira solo
-        // por detrás de la barrita de gestos, así queda todo del mismo color.
-        // Si el menú está oculto, dejamos ese hueco nosotros para que no se tape nada.
+        // Hueco para las barras del sistema: arriba siempre; abajo solo si no se ve el menú
+        // (el menú ya se pone él solo encima de la barrita de gestos)
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { vista, insets ->
             val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             var abajo = 0
@@ -47,9 +45,9 @@ class MainActivity : AppCompatActivity() {
             ViewCompat.requestApplyInsets(binding.root)   // recalcular el hueco de abajo
         }
 
-        // Si la sesión no está iniciada, empezamos en Login
+        // Si todavía no hay nombre guardado, empezamos en Login
         val prefs = (application as BeforeBedApp).prefs
-        if (savedInstanceState == null && !prefs.sesionIniciada) {
+        if (savedInstanceState == null && prefs.nombre.isEmpty()) {
             navController.navigate(R.id.action_inicio_to_login)
         }
     }
