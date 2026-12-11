@@ -1,4 +1,4 @@
-package com.casin75.beforebed.ui.diario
+package com.casin75.beforebed.pantallas.diario
 
 import android.net.Uri
 import android.os.Bundle
@@ -12,7 +12,6 @@ import androidx.navigation.fragment.findNavController
 import com.casin75.beforebed.BeforeBedApp
 import com.casin75.beforebed.databinding.DetalleItemRespuestaBinding
 import com.casin75.beforebed.databinding.FragmentDetalleBinding
-import com.casin75.beforebed.ui.diario.adapter.formatearFecha
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -30,14 +29,14 @@ class DetalleFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val id = requireArguments().getLong("entradaId")     // id que nos manda el Diario
-        val repository = (requireActivity().application as BeforeBedApp).repository
+        val app = requireActivity().application as BeforeBedApp
 
         binding.btnAtras.setOnClickListener { findNavController().navigateUp() }
 
         // Leer la entrada de la base de datos (Room obliga a hacerlo dentro de launch)
         lifecycleScope.launch {
-            val datos = repository.obtenerDetalle(id) ?: return@launch
-            val preguntas = repository.obtenerPreguntas()
+            val datos = app.dao.entradaConRespuestas(id) ?: return@launch
+            val preguntas = app.dao.preguntas()
 
             binding.tvFecha.text = formatearFecha(datos.entrada.timestamp)
             binding.ratingAnimo.rating = datos.entrada.animo.toFloat()
@@ -45,9 +44,9 @@ class DetalleFragment : Fragment() {
                 binding.tvTarde.visibility = View.GONE
             }
 
-            // Foto de la noche (solo si se hizo una y el archivo sigue existiendo)
+            // Foto de la noche (si hay)
             val ruta = datos.entrada.rutaFoto
-            if (ruta != null && File(ruta).exists()) {
+            if (ruta != null) {
                 binding.ivFoto.setImageURI(Uri.fromFile(File(ruta)))
                 binding.ivFoto.visibility = View.VISIBLE
             }
@@ -72,8 +71,8 @@ class DetalleFragment : Fragment() {
                     .setNegativeButton("Cancelar", null)
                     .setPositiveButton("Borrar") { _, _ ->
                         lifecycleScope.launch {
-                            repository.borrar(datos.entrada)     // sus respuestas se borran solas (CASCADE)
-                            datos.entrada.rutaFoto?.let { File(it).delete() }   // y borramos su foto del móvil
+                            app.dao.borrarEntrada(datos.entrada)     // sus respuestas se borran solas (CASCADE)
+                            if (ruta != null) File(ruta).delete()    // y su foto del móvil
                             findNavController().navigateUp()
                         }
                     }

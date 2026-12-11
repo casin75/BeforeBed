@@ -1,51 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Una pregunta con su respuesta dentro de la tarjeta del Detalle: "01  ¿Qué has aprendido hoy?" + respuesta -->
+<!-- Una pregunta con su respuesta (Detalle añade una por respuesta) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
     android:orientation="vertical">
 
-    <!-- Línea separadora (se oculta en la primera respuesta) -->
-    <View
-        android:id="@+id/separador"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginBottom="12dp"
-        android:background="@color/detalle_separador" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/tvPregunta"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <!-- Número: "01", "02", "03" -->
-        <TextView
-            android:id="@+id/tvNumero"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:textColor="@color/noche_primario"
-            android:textSize="11sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvPregunta"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textColor="@color/noche_texto"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvRespuesta"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="12dp"
-        android:lineSpacingExtra="2dp"
-        android:textColor="@color/noche_texto_suave"
-        android:textSize="13sp" />
-
+        android:textColor="?android:textColorSecondary" />
 </LinearLayout>
