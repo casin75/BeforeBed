@@ -64,13 +64,18 @@ class InicioFragment : Fragment() {
     /** Lee de Room (siempre en corrutina): racha, si ya respondió hoy y las preguntas. */
     private fun cargarDatos() {
         viewLifecycleOwner.lifecycleScope.launch {
-            mostrarRacha(app.repository.calcularRacha())
+            // 1) Primero leemos TODO de la base de datos (esto tarda un poco)
+            val racha = app.repository.calcularRacha()
+            val yaRespondio = app.repository.haRespondidoHoy()
+            val preguntas = app.repository.obtenerPreguntas()
 
-            if (app.repository.haRespondidoHoy()) {
-                mostrarHecho()
-            } else {
-                mostrarPreguntas(app.repository.obtenerPreguntas())
-            }
+            // 2) Mientras leíamos, la pantalla puede haberse cerrado (p. ej. la app saltó a Login
+            //    porque no hay usuario). Si ya no existe, no tocamos las vistas: evita un crash.
+            if (_binding == null) return@launch
+
+            // 3) Ahora sí, pintamos
+            mostrarRacha(racha)
+            if (yaRespondio) mostrarHecho() else mostrarPreguntas(preguntas)
         }
     }
 
@@ -139,9 +144,13 @@ class InicioFragment : Fragment() {
         binding.btnGuardar.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             app.repository.guardarEntrada(entrada, respuestas)
+            val racha = app.repository.calcularRacha()
+
+            if (_binding == null) return@launch   // la pantalla ya no existe
+
             Toast.makeText(requireContext(), R.string.inicio_guardada, Toast.LENGTH_SHORT).show()
             binding.btnGuardar.isEnabled = true
-            mostrarRacha(app.repository.calcularRacha())
+            mostrarRacha(racha)
             mostrarHecho()
         }
     }
