@@ -1,6 +1,7 @@
 package com.casin75.beforebed
 
 import android.app.Application
+import com.casin75.beforebed.notificaciones.NotificacionHelper
 import com.casin75.beforebed.data.db.AppDatabase
 import com.casin75.beforebed.data.prefs.PrefsManager
 import com.casin75.beforebed.data.repo.EntradaRepository
@@ -15,8 +16,13 @@ import com.casin75.beforebed.data.repo.EntradaRepository
  */
 class BeforeBedApp : Application() {
 
-    // "by lazy" = solo se crean la primera vez que se usan
     val database by lazy { AppDatabase.getInstance(this) }
     val repository by lazy { EntradaRepository(database.entradaDao(), database.preguntaDao(), database) }
     val prefs by lazy { PrefsManager(this) }
+
+    // Al abrir la app, deja programado el aviso de cada noche (si está activado)
+    override fun onCreate() {
+        super.onCreate()
+        NotificacionHelper.programar(this)
+    }
 }

@@ -34,6 +34,8 @@
     <string name="inicio_hecho_titulo">Ya has escrito tu noche de hoy</string>
     <string name="inicio_hecho_sub">Vuelve mañana antes de dormir.</string>
     <string name="inicio_ver_diario">Ver en el diario</string>
+    <string name="inicio_foto_titulo">Foto del día (opcional)</string>
+    <string name="inicio_foto_hacer">📷 Hacer foto</string>
     <plurals name="inicio_racha">
         <item quantity="one">%d día seguido</item>
         <item quantity="other">%d días seguidos</item>
