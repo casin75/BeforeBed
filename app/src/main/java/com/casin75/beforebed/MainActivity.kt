@@ -47,9 +47,9 @@ class MainActivity : AppCompatActivity() {
             ViewCompat.requestApplyInsets(binding.root)   // recalcular el hueco de abajo
         }
 
-        // Si todavía no hay nombre guardado, empezamos en Login
+        // Si la sesión no está iniciada, empezamos en Login
         val prefs = (application as BeforeBedApp).prefs
-        if (savedInstanceState == null && prefs.nombre.isEmpty()) {
+        if (savedInstanceState == null && !prefs.sesionIniciada) {
             navController.navigate(R.id.action_inicio_to_login)
         }
     }
