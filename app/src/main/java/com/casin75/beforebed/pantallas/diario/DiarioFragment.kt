@@ -65,7 +65,7 @@ class DiarioFragment : Fragment() {
         // La lista viene de la más nueva a la más antigua: cogemos 14 y les damos la vuelta
         val ultimas = lista.take(14).reversed()
 
-        if (ultimas.size < 2) {
+        if (ultimas.isEmpty()) {
             binding.cardGrafica.visibility = View.GONE
             return
         }

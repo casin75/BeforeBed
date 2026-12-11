@@ -44,10 +44,13 @@ class GraficaAnimo(context: Context, attrs: AttributeSet?) : View(context, attrs
             canvas.drawLine(margen, y, margen + ancho, y, guia)
         }
 
-        if (valores.size < 2) return   // hacen falta al menos 2 noches para una línea
+        if (valores.isEmpty()) return
 
         // Calculamos dónde va cada punto: x = número de noche, y = ánimo
-        val separacion = ancho / (valores.size - 1)
+        var separacion = 0f
+        if (valores.size > 1) {
+            separacion = ancho / (valores.size - 1)
+        }
         for (i in valores.indices) {
             val x = margen + i * separacion
             val y = margen + alto - (valores[i] - 1) * alto / 4

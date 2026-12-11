@@ -35,7 +35,7 @@
         android:text="@string/diario_subtitulo"
         android:textColor="?android:textColorSecondary" />
 
-    <!-- Gráfica: ¿cómo de feliz soy? (se oculta si hay menos de 2 noches) -->
+    <!-- Gráfica: ¿cómo de feliz soy? (se oculta si no hay noches) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardGrafica"
         style="@style/Tarjeta"

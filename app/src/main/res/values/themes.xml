@@ -6,6 +6,9 @@
         <item name="colorSurface">@color/superficie</item>
         <item name="android:textColorPrimary">@color/texto</item>
         <item name="android:textColorSecondary">@color/texto_suave</item>
+        <!-- Iconos de la barra de arriba oscuros en modo claro y claros en modo oscuro -->
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+        <item name="android:windowLightNavigationBar">?attr/isLightTheme</item>
     </style>
 
     <!-- Tarjeta redondeada que se repite en varias pantallas -->
