@@ -33,6 +33,19 @@
         <action
             android:id="@+id/action_diario_to_detalle"
             app:destination="@id/detalleFragment" />
+        <action
+            android:id="@+id/action_diario_to_registro"
+            app:destination="@id/registroFragment" />
+    </fragment>
+
+    <!-- Escribir una noche olvidada: es la misma pantalla de Inicio, pero de hace 1, 2 o 3 días -->
+    <fragment
+        android:id="@+id/registroFragment"
+        android:name="com.casin75.beforebed.pantallas.inicio.InicioFragment">
+        <argument
+            android:name="diasAtras"
+            android:defaultValue="0"
+            app:argType="integer" />
     </fragment>
 
     <fragment
