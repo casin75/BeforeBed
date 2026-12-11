@@ -24,27 +24,35 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Pantalla: DiarioFragment
+ * PANTALLA "MI DIARIO"
  * Responsable: Carlos Castillo Parras
- *  - Lista de entradas con RecyclerView + EntradaAdapter.
- *  - Datos: repository.entradas (LiveData): la lista se actualiza sola al guardar o borrar.
- *  - Botón "Ir a un día": DatePickerDialog que filtra la lista por ese día.
- *  - Al pulsar una entrada: va a Detalle pasando su id.
+ *
+ * 📌 RESUMEN PARA EXPLICAR:
+ *  1. Muestra todas las noches guardadas en un RecyclerView (con EntradaAdapter).
+ *  2. Los datos vienen de Room a través del repositorio, como LiveData:
+ *     cuando se guarda o se borra una entrada, la lista se actualiza SOLA.
+ *  3. Botón "Ir a un día" → DatePickerDialog → solo se ven las entradas de ese día.
+ *  4. Al tocar una tarjeta → navegamos a DetalleFragment pasándole el id de la entrada.
  */
 class DiarioFragment : Fragment() {
 
-    // ViewBinding: _binding solo existe mientras la vista está creada
+    // ViewBinding: acceso directo a las vistas de fragment_diario.xml (sin findViewById).
+    // En un Fragment se pone a null en onDestroyView para no gastar memoria.
     private var _binding: FragmentDiarioBinding? = null
     private val binding get() = _binding!!
 
+    // Repositorio: la "puerta" a la base de datos. Lo crea BeforeBedApp una sola vez.
     private val repository by lazy { (requireActivity().application as BeforeBedApp).repository }
+
     private lateinit var adapter: EntradaAdapter
 
-    /** Todas las entradas que nos da Room (sin filtrar). */
+    // Todas las entradas tal y como llegan de la base de datos
     private var todas: List<Entrada> = emptyList()
 
-    /** Día elegido en el DatePicker. null = mostrar todas. */
+    // Día elegido en el calendario. null = no hay filtro, se ven todas
     private var diaElegido: LocalDate? = null
+
+    // ───────────────────────── Ciclo de vida ─────────────────────────
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -56,85 +64,27 @@ class DiarioFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Al pulsar una tarjeta abrimos su Detalle
+        // 1. Preparamos el RecyclerView: lista vertical + nuestro adaptador
         adapter = EntradaAdapter { entrada -> abrirDetalle(entrada.id) }
         binding.rvEntradas.layoutManager = LinearLayoutManager(requireContext())
         binding.rvEntradas.adapter = adapter
 
-        // Mes actual en pequeño encima de "Tus noches, una a una.": "DICIEMBRE"
+        // Mes actual encima del título, en mayúsculas: "DICIEMBRE"
         binding.tvMes.text = LocalDate.now().format(FORMATO_MES).uppercase()
 
-        // Cada vez que cambian las entradas en la base de datos, se vuelve a pintar la lista
+        // 2. OBSERVAMOS la lista de Room (LiveData).
+        //    Este bloque se ejecuta al abrir la pantalla y cada vez que cambian los datos.
         repository.entradas.observe(viewLifecycleOwner) { lista ->
             todas = lista
             mostrarLista()
         }
 
+        // 3. Botones del filtro por día
         binding.btnIrADia.setOnClickListener { elegirDia() }
         binding.btnVerTodo.setOnClickListener {
-            diaElegido = null
+            diaElegido = null       // quitamos el filtro
             mostrarLista()
         }
-    }
-
-    /** Aplica el filtro del día (si lo hay), carga las vistas previas y actualiza la pantalla. */
-    private fun mostrarLista() {
-        val zona = ZoneId.systemDefault()
-        val dia = diaElegido
-        val visibles = if (dia == null) todas else todas.filter {
-            Instant.ofEpochMilli(it.timestamp).atZone(zona).toLocalDate() == dia
-        }
-
-        // Fila "Entradas del ..." + "Ver todo" solo cuando hay un día elegido
-        binding.filaFiltro.visibility = if (dia == null) View.GONE else View.VISIBLE
-        if (dia != null) {
-            binding.tvFiltro.text = getString(R.string.diario_filtro, dia.format(FORMATO_DIA))
-        }
-
-        // Mensaje de lista vacía
-        binding.tvVacio.text = getString(
-            if (dia == null) R.string.diario_vacio else R.string.diario_sin_entradas_dia
-        )
-        binding.tvVacio.visibility = if (visibles.isEmpty()) View.VISIBLE else View.GONE
-        binding.rvEntradas.visibility = if (visibles.isEmpty()) View.GONE else View.VISIBLE
-
-        // La vista previa es la primera respuesta de cada entrada.
-        // Room no deja leer en el hilo principal, así que lo hacemos en una corrutina.
-        viewLifecycleOwner.lifecycleScope.launch {
-            val items = visibles.map { entrada ->
-                val primera = repository.obtenerDetalle(entrada.id)
-                    ?.respuestas
-                    ?.minByOrNull { it.preguntaId }
-                    ?.texto
-                ItemDiario(entrada, primera)
-            }
-            adapter.submitList(items)
-        }
-    }
-
-    /** DatePickerDialog: elige un día y la lista muestra solo las entradas de ese día. */
-    private fun elegirDia() {
-        val inicial = diaElegido ?: LocalDate.now()
-        val dialogo = DatePickerDialog(
-            requireContext(),
-            { _, anio, mes, diaDelMes ->
-                // Ojo: en DatePickerDialog los meses van de 0 a 11
-                diaElegido = LocalDate.of(anio, mes + 1, diaDelMes)
-                mostrarLista()
-            },
-            inicial.year, inicial.monthValue - 1, inicial.dayOfMonth
-        )
-        // No tiene sentido buscar días futuros
-        dialogo.datePicker.maxDate = System.currentTimeMillis()
-        dialogo.show()
-    }
-
-    /** Abre la pantalla de Detalle de una entrada. */
-    private fun abrirDetalle(entradaId: Long) {
-        findNavController().navigate(
-            R.id.action_diario_to_detalle,
-            bundleOf("entradaId" to entradaId)
-        )
     }
 
     override fun onDestroyView() {
@@ -142,9 +92,90 @@ class DiarioFragment : Fragment() {
         _binding = null
     }
 
+    // ───────────────────────── Lógica de la pantalla ─────────────────────────
+
+    /** Filtra por día (si hay uno elegido) y pinta la lista. */
+    private fun mostrarLista() {
+        // a) ¿Qué entradas se ven? Todas, o solo las del día elegido
+        val dia = diaElegido
+        val visibles = if (dia == null) {
+            todas
+        } else {
+            todas.filter { entrada -> diaDe(entrada.timestamp) == dia }
+        }
+
+        // b) La fila "Entradas del 7 de diciembre · Ver todo" solo sale si hay filtro
+        if (dia == null) {
+            binding.filaFiltro.visibility = View.GONE
+            binding.tvVacio.text = getString(R.string.diario_vacio)
+        } else {
+            binding.filaFiltro.visibility = View.VISIBLE
+            binding.tvFiltro.text = getString(R.string.diario_filtro, dia.format(FORMATO_DIA))
+            binding.tvVacio.text = getString(R.string.diario_sin_entradas_dia)
+        }
+
+        // c) Si no hay entradas, enseñamos el mensaje de "vacío" en lugar de la lista
+        if (visibles.isEmpty()) {
+            binding.tvVacio.visibility = View.VISIBLE
+            binding.rvEntradas.visibility = View.GONE
+        } else {
+            binding.tvVacio.visibility = View.GONE
+            binding.rvEntradas.visibility = View.VISIBLE
+        }
+
+        // d) Para cada entrada buscamos su PRIMERA respuesta (la vista previa de la tarjeta).
+        //    📌 Room NO deja leer la base de datos en el hilo principal (congelaría la app),
+        //       por eso usamos una CORRUTINA: lifecycleScope.launch { ... }
+        viewLifecycleOwner.lifecycleScope.launch {
+            val items = mutableListOf<ItemDiario>()
+            for (entrada in visibles) {
+                val detalle = repository.obtenerDetalle(entrada.id)
+                val primeraRespuesta = detalle?.respuestas?.firstOrNull()?.texto
+                items.add(ItemDiario(entrada, primeraRespuesta))
+            }
+            adapter.actualizar(items)
+        }
+    }
+
+    /**
+     * DIÁLOGO 1: DatePickerDialog para elegir un día.
+     * Al aceptar, guardamos el día y volvemos a pintar la lista filtrada.
+     */
+    private fun elegirDia() {
+        val inicial = diaElegido ?: LocalDate.now()
+
+        val dialogo = DatePickerDialog(
+            requireContext(),
+            { _, anio, mes, dia ->
+                // ⚠️ En DatePickerDialog los meses van de 0 (enero) a 11 (diciembre): sumamos 1
+                diaElegido = LocalDate.of(anio, mes + 1, dia)
+                mostrarLista()
+            },
+            inicial.year, inicial.monthValue - 1, inicial.dayOfMonth
+        )
+        // No dejamos elegir días del futuro (todavía no hay entradas)
+        dialogo.datePicker.maxDate = System.currentTimeMillis()
+        dialogo.show()
+    }
+
+    /**
+     * NAVEGACIÓN: vamos al Detalle con el Navigation Component.
+     * Le pasamos el id de la entrada en un Bundle con la clave "entradaId".
+     */
+    private fun abrirDetalle(entradaId: Long) {
+        findNavController().navigate(
+            R.id.action_diario_to_detalle,
+            bundleOf("entradaId" to entradaId)
+        )
+    }
+
+    /** Room guarda la fecha en milisegundos. Esto la convierte en un día (sin hora). */
+    private fun diaDe(timestamp: Long): LocalDate =
+        Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()).toLocalDate()
+
     companion object {
         private val ES = Locale.forLanguageTag("es-ES")
-        private val FORMATO_DIA = DateTimeFormatter.ofPattern("d 'de' MMMM", ES)
-        private val FORMATO_MES = DateTimeFormatter.ofPattern("LLLL", ES)
+        private val FORMATO_DIA = DateTimeFormatter.ofPattern("d 'de' MMMM", ES)  // "7 de diciembre"
+        private val FORMATO_MES = DateTimeFormatter.ofPattern("LLLL", ES)         // "diciembre"
     }
 }
