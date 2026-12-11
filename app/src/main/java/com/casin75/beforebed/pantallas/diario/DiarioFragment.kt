@@ -62,7 +62,7 @@ class DiarioFragment : Fragment() {
         }
     }
 
-    // Gráfica con el ánimo de las últimas 14 noches y su media
+    // Gráfica con el ánimo de las últimas 14 noches y, debajo, la media de felicidad de ESTA semana
     fun mostrarGrafica(lista: List<Entrada>) {
         // La lista viene de la más nueva a la más antigua: cogemos 14 y les damos la vuelta
         val ultimas = lista.take(14).reversed()
@@ -74,13 +74,34 @@ class DiarioFragment : Fragment() {
         binding.cardGrafica.visibility = View.VISIBLE
 
         val animos = mutableListOf<Int>()
-        var suma = 0
         for (entrada in ultimas) {
             animos.add(entrada.animo)
-            suma += entrada.animo
         }
         binding.grafica.valores = animos
-        binding.tvMedia.text = getString(R.string.diario_media, suma.toFloat() / animos.size)
+
+        // Media de esta semana: solo las noches escritas desde el lunes a las 00:00
+        val lunes = Calendar.getInstance()
+        lunes.firstDayOfWeek = Calendar.MONDAY
+        lunes.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+        lunes.set(Calendar.HOUR_OF_DAY, 0)
+        lunes.set(Calendar.MINUTE, 0)
+        lunes.set(Calendar.SECOND, 0)
+        lunes.set(Calendar.MILLISECOND, 0)
+
+        var suma = 0
+        var noches = 0
+        for (entrada in lista) {
+            if (entrada.timestamp >= lunes.timeInMillis) {
+                suma += entrada.animo
+                noches++
+            }
+        }
+
+        if (noches == 0) {
+            binding.tvMedia.text = getString(R.string.diario_media_sin_noches)
+        } else {
+            binding.tvMedia.text = resources.getQuantityString(R.plurals.diario_media_semana, noches, suma.toFloat() / noches, noches)
+        }
     }
 
     // AlertDialog con las noches de los últimos 3 días que no tienen entrada.
