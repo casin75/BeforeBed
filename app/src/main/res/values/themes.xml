@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- DayNight: usa los colores de values (claro) o de values-night (oscuro) -->
     <style name="Theme.BeforeBed" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primario</item>
@@ -9,6 +9,8 @@
         <!-- Iconos de la barra de arriba oscuros en modo claro y claros en modo oscuro -->
         <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
         <item name="android:windowLightNavigationBar">?attr/isLightTheme</item>
+        <!-- Pantalla de arranque (splash) azul noche en vez de blanca, en modo claro y oscuro -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/icono_fondo</item>
     </style>
 
     <!-- Tarjeta redondeada que se repite en varias pantallas -->
