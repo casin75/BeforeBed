@@ -69,6 +69,8 @@
     <string name="ajustes_probar">Probar aviso ahora</string>
     <string name="ajustes_guardar">Guardar</string>
     <string name="ajustes_cancelar">Cancelar</string>
+    <string name="ajustes_cerrar_sesion">Cerrar sesión</string>
+    <string name="ajustes_cerrar_sesion_mensaje">Volverás a la pantalla de inicio para escribir tu nombre. Las noches de tu diario no se borran.</string>
     <string name="ajustes_notif_titulo">Es hora de Before Bed</string>
     <string name="ajustes_notif_texto">Responde tus 3 preguntas de hoy antes de dormir</string>
     <string name="ajustes_sin_permiso">Sin permiso no se pueden mostrar avisos</string>
