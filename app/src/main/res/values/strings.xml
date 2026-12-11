@@ -6,8 +6,6 @@
     <string name="menu_diario">Diario</string>
     <string name="menu_ajustes">Ajustes</string>
 
-    <!-- Cada uno añade sus textos con SU prefijo: login_, inicio_, diario_, detalle_, ajustes_ -->
-
     <!-- Login -->
     <string name="login_marca">Before Bed</string>
     <string name="login_titulo">Tu diario antes de dormir</string>
@@ -17,7 +15,6 @@
     <string name="login_error_nombre_vacio">Escribe tu nombre para continuar</string>
 
     <!-- Inicio -->
-    <string name="inicio_titulo">Inicio</string>
     <string name="inicio_saludo">Buenas noches, %1$s</string>
     <string name="inicio_racha_empieza">Escribe esta noche y empieza tu racha.</string>
     <string name="inicio_racha_sigue">Sigue así, cada noche cuenta.</string>
@@ -32,6 +29,7 @@
     <string name="inicio_ver_diario">Ver en el diario</string>
     <string name="inicio_foto_titulo">Foto del día (opcional)</string>
     <string name="inicio_foto_hacer">📷 Hacer foto</string>
+    <string name="inicio_sin_camara">No hay ninguna app de cámara en este móvil</string>
     <string name="inicio_foto_permiso_denegado">Sin permiso de cámara no se puede hacer la foto</string>
     <plurals name="inicio_racha">
         <item quantity="one">%d día seguido</item>
@@ -44,9 +42,10 @@
     <string name="diario_subtitulo">Tus noches, una a una.</string>
     <string name="diario_ir_a_dia">Ir a un día</string>
     <string name="diario_tarde">Tarde</string>
+    <string name="diario_grafica">¿Cómo de feliz soy?</string>
+    <string name="diario_media">Media de tus últimas noches: %1$.1f ⭐</string>
 
     <!-- Detalle -->
-    <string name="detalle_titulo">Detalle</string>
     <string name="detalle_borrar">Borrar entrada</string>
     <string name="detalle_animo">¿Cómo te has sentido?</string>
     <string name="detalle_atras">Volver al diario</string>
@@ -55,14 +54,12 @@
     <!-- Ajustes -->
     <string name="ajustes_titulo">Ajustes</string>
     <string name="ajustes_avisos">Recordatorio nocturno</string>
-    <string name="ajustes_notificaciones">NOTIFICACIONES</string>
-    <string name="ajustes_hora">Hora del aviso</string>
+    <string name="ajustes_hora">Hora del aviso: %1$s</string>
     <string name="ajustes_cambiar_hora">Cambiar hora</string>
-    <string name="ajustes_perfil">PERFIL</string>
-    <string name="ajustes_nombre">Tu nombre:</string>
+    <string name="ajustes_nombre">Tu nombre: %1$s</string>
     <string name="ajustes_cambiar_nombre">Cambiar nombre</string>
+    <string name="ajustes_modo_oscuro">Modo oscuro</string>
     <string name="ajustes_probar">Probar aviso ahora</string>
-    <string name="ajustes_hint_nombre">Escribe tu nombre</string>
     <string name="ajustes_guardar">Guardar</string>
     <string name="ajustes_cancelar">Cancelar</string>
     <string name="ajustes_notif_titulo">Es hora de Before Bed</string>

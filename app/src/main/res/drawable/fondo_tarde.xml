@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fondo de la etiqueta "Tarde" -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@color/diario_tarde_fondo" />
+    <solid android:color="@color/tarde_fondo" />
     <corners android:radius="8dp" />
 </shape>

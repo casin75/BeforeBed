@@ -1,4 +1,4 @@
-# Catálogo de versiones: todas las librerías del proyecto en un solo sitio
+# Versiones de todas las librerías del proyecto
 [versions]
 agp = "8.13.0"
 kotlin = "2.1.21"

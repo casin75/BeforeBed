@@ -14,7 +14,7 @@
             android:id="@+id/tvFecha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/noche_primario" />
+            android:textColor="@color/primario" />
 
         <TextView
             android:id="@+id/tvSaludo"
@@ -40,7 +40,7 @@
                     android:id="@+id/tvRacha"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/noche_secundario"
+                    android:textColor="@color/luna"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -79,7 +79,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:numStars="5"
-                android:progressTint="@color/noche_secundario"
+                android:progressTint="@color/luna"
                 android:stepSize="1" />
 
             <ImageView

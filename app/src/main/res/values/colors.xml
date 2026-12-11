@@ -1,14 +1,13 @@
 <resources>
-    <!-- Paleta nocturna "azul noche" -->
-    <color name="noche_fondo">#0B1026</color>
-    <color name="noche_superficie">#151B3B</color>
-    <color name="noche_primario">#8AA4FF</color>
-    <color name="noche_secundario">#F2C66D</color>   <!-- amarillo luna -->
-    <color name="noche_texto">#E8EAF6</color>
-    <color name="noche_texto_suave">#9FA6C8</color>
-
-    <!-- Diario y Detalle -->
-    <color name="diario_tarde_fondo">#3A2C1E</color>
-    <color name="diario_tarde_texto">#F2B66D</color>
-    <color name="detalle_coral">#F4A39A</color>
+    <!-- Colores del modo CLARO (los del modo oscuro están en values-night) -->
+    <color name="fondo">#F6F7FB</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="primario">#4A63D9</color>
+    <color name="luna">#D99A1E</color>
+    <color name="texto">#1B1F3B</color>
+    <color name="texto_suave">#5D6385</color>
+    <color name="tarde_fondo">#FCE9CF</color>
+    <color name="tarde_texto">#9A5B00</color>
+    <color name="rojo">#D9534F</color>
+    <color name="icono_fondo">#0B1026</color>
 </resources>

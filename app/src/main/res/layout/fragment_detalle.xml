@@ -22,7 +22,7 @@
                 android:layout_height="48dp"
                 android:background="@android:color/transparent"
                 android:contentDescription="@string/detalle_atras"
-                android:src="@drawable/detalle_ic_atras" />
+                android:src="@drawable/ic_atras" />
 
             <TextView
                 android:id="@+id/tvFecha"
@@ -36,10 +36,10 @@
                 android:id="@+id/tvTarde"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/diario_fondo_etiqueta"
+                android:background="@drawable/fondo_tarde"
                 android:paddingHorizontal="8dp"
                 android:text="@string/diario_tarde"
-                android:textColor="@color/diario_tarde_texto" />
+                android:textColor="@color/tarde_texto" />
         </LinearLayout>
 
         <ImageView
@@ -72,14 +72,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:numStars="5"
-            android:progressTint="@color/noche_secundario" />
+            android:progressTint="@color/luna" />
 
         <Button
             android:id="@+id/btnBorrar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/detalle_coral"
+            android:backgroundTint="@color/rojo"
             android:text="@string/detalle_borrar" />
     </LinearLayout>
 </ScrollView>

@@ -1,6 +1,6 @@
 # 🌙 Before Bed
 
-Diario nocturno al estilo BeReal: cada noche la app te avisa y respondes 3 preguntas sobre lo que has aprendido en el día, valoras tu ánimo y, si quieres, añades una foto.
+Diario nocturno al estilo BeReal: cada noche la app te avisa y respondes 3 preguntas sobre lo que has aprendido en el día, valoras tu ánimo y, si quieres, añades una foto. En el Diario ves todas tus noches y una gráfica de cómo de feliz has estado. Tiene modo claro y oscuro.
 
 Proyecto de PMDM · 2º DAM · SAFA Nuestra Señora de los Reyes · Curso 2026-2027
 
@@ -20,8 +20,8 @@ com.casin75.beforebed
 ├── pantallas/
 │   ├── login/             → LoginFragment
 │   ├── inicio/            → InicioFragment (preguntas, racha y foto del día)
-│   ├── diario/            → DiarioFragment, DetalleFragment, EntradaAdapter
-│   └── ajustes/           → AjustesFragment
+│   ├── diario/            → DiarioFragment, DetalleFragment, EntradaAdapter, GraficaAnimo
+│   └── ajustes/           → AjustesFragment (aviso, hora, modo oscuro y nombre)
 └── notificaciones/        → Avisos + AvisoWorker (aviso de cada noche)
 ```
 
