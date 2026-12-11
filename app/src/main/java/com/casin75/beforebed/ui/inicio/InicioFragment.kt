@@ -1,10 +1,19 @@
 package com.casin75.beforebed.ui.inicio
 
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.casin75.beforebed.BeforeBedApp
@@ -15,7 +24,9 @@ import com.casin75.beforebed.data.model.Respuesta
 import com.casin75.beforebed.databinding.FragmentInicioBinding
 import com.casin75.beforebed.databinding.InicioItemPreguntaBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
+import java.io.File
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -27,6 +38,7 @@ import java.util.Locale
  *  - Racha de días seguidos escribiendo (repository.calcularRacha()).
  *  - Las preguntas del día (salen de la base de datos), una caja de texto por pregunta.
  *  - RatingBar para el ánimo (1-5) y botón Guardar → repository.guardarEntrada(...).
+ *  - Foto del día opcional con la cámara: pide el permiso CAMERA en tiempo de ejecución.
  *  - Si ya ha respondido hoy, en lugar del formulario se muestra un mensaje de "hecho".
  */
 class InicioFragment : Fragment() {
@@ -40,6 +52,42 @@ class InicioFragment : Fragment() {
     /** Cada pregunta junto a la caja de texto donde se responde. */
     private val campos = mutableListOf<Pair<Pregunta, InicioItemPreguntaBinding>>()
 
+    /** Ruta de la foto del día ya hecha (null = sin foto). Se guarda en la Entrada. */
+    private var rutaFoto: String? = null
+
+    /** Archivo donde la cámara está guardando la foto ahora mismo. */
+    private var fotoPendiente: File? = null
+
+    // ---------- PERMISO DE CÁMARA ----------
+    // registerForActivityResult se crea como propiedad: tiene que existir ANTES de que se muestre la pantalla
+
+    /** Muestra el diálogo del sistema "¿Permitir que Before Bed haga fotos?" y recibe la respuesta. */
+    private val pedirPermisoCamara =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
+            when {
+                concedido -> abrirCamara()
+                // Lo ha denegado, pero aún se le puede volver a preguntar más adelante
+                shouldShowRequestPermissionRationale(Manifest.permission.CAMERA) ->
+                    Toast.makeText(requireContext(), R.string.inicio_foto_permiso_denegado, Toast.LENGTH_SHORT).show()
+                // Lo ha denegado para siempre: Android ya no muestra el diálogo, solo queda ir a Ajustes
+                else -> mostrarDialogoAjustes()
+            }
+        }
+
+    /** Abre la app de cámara; la foto se guarda en la URI que le pasamos. Devuelve true si la hizo. */
+    private val hacerFoto =
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { hecha ->
+            val archivo = fotoPendiente ?: return@registerForActivityResult
+            fotoPendiente = null
+            if (hecha) {
+                rutaFoto?.let { File(it).delete() }   // si la está repitiendo, borramos la anterior
+                rutaFoto = archivo.absolutePath
+                if (_binding != null) mostrarFoto()
+            } else {
+                archivo.delete()                       // canceló: no dejamos archivos vacíos
+            }
+        }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
@@ -50,6 +98,12 @@ class InicioFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Si Android recreó la pantalla (girar el móvil o volver de la cámara), recuperamos la foto
+        savedInstanceState?.let {
+            rutaFoto = it.getString(CLAVE_FOTO)
+            fotoPendiente = it.getString(CLAVE_PENDIENTE)?.let { ruta -> File(ruta) }
+        }
+
         // Saludo: "Buenas noches, Elías" + "Miércoles, 9 de diciembre"
         binding.tvSaludo.text = getString(R.string.inicio_saludo, app.prefs.nombre)
         binding.tvFecha.text = LocalDate.now().format(FORMATO_FECHA)
@@ -57,6 +111,7 @@ class InicioFragment : Fragment() {
 
         binding.btnGuardar.setOnClickListener { guardar() }
         binding.btnVerDiario.setOnClickListener { irAlDiario() }
+        binding.btnFoto.setOnClickListener { comprobarPermisoCamara() }
 
         cargarDatos()
     }
@@ -102,6 +157,83 @@ class InicioFragment : Fragment() {
             binding.contenedorPreguntas.addView(fila.root)
             campos.add(pregunta to fila)
         }
+        mostrarFoto()
+    }
+
+    // ---------- FOTO DEL DÍA ----------
+
+    /**
+     * Los 3 casos de un permiso peligroso:
+     *  1) Ya concedido -> abrimos la cámara directamente.
+     *  2) Ya lo denegó una vez -> le explicamos para qué lo queremos y luego lo pedimos.
+     *  3) Primera vez -> lo pedimos sin más.
+     */
+    private fun comprobarPermisoCamara() {
+        val permiso = Manifest.permission.CAMERA
+        when {
+            ContextCompat.checkSelfPermission(requireContext(), permiso) ==
+                PackageManager.PERMISSION_GRANTED -> abrirCamara()
+
+            shouldShowRequestPermissionRationale(permiso) ->
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.inicio_foto_permiso_titulo)
+                    .setMessage(R.string.inicio_foto_permiso_explicacion)
+                    .setPositiveButton(R.string.inicio_continuar) { _, _ -> pedirPermisoCamara.launch(permiso) }
+                    .setNegativeButton(R.string.inicio_cancelar, null)
+                    .show()
+
+            else -> pedirPermisoCamara.launch(permiso)
+        }
+    }
+
+    /** Crea el archivo de la foto y abre la cámara para que la guarde ahí. */
+    private fun abrirCamara() {
+        val contexto = requireContext()
+        // Carpeta privada de la app: files/fotos/ (la que declara res/xml/file_paths.xml)
+        val carpeta = File(contexto.filesDir, "fotos").apply { mkdirs() }
+        val archivo = File(carpeta, "foto_${System.currentTimeMillis()}.jpg")
+
+        // La cámara es OTRA app: no puede escribir en nuestros archivos con una ruta normal,
+        // así que el FileProvider le da una URI "content://" con permiso temporal
+        val uri = FileProvider.getUriForFile(contexto, "${contexto.packageName}.fileprovider", archivo)
+
+        fotoPendiente = archivo
+        try {
+            hacerFoto.launch(uri)
+        } catch (e: ActivityNotFoundException) {
+            fotoPendiente = null
+            Toast.makeText(contexto, R.string.inicio_foto_sin_camara, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Enseña la vista previa si hay foto y cambia el texto del botón. */
+    private fun mostrarFoto() {
+        val ruta = rutaFoto
+        if (ruta == null || !File(ruta).exists()) {
+            binding.ivFoto.visibility = View.GONE
+            binding.btnFoto.setText(R.string.inicio_foto_hacer)
+            return
+        }
+        binding.ivFoto.setImageURI(null)   // obliga a recargar aunque sea la misma ruta
+        binding.ivFoto.setImageURI(Uri.fromFile(File(ruta)))
+        binding.ivFoto.visibility = View.VISIBLE
+        binding.btnFoto.setText(R.string.inicio_foto_repetir)
+    }
+
+    /** Permiso denegado para siempre: le ofrecemos abrir los ajustes de la app. */
+    private fun mostrarDialogoAjustes() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.inicio_foto_permiso_titulo)
+            .setMessage(R.string.inicio_foto_permiso_ajustes)
+            .setPositiveButton(R.string.inicio_foto_ir_ajustes) { _, _ ->
+                val intent = Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", requireContext().packageName, null)
+                )
+                startActivity(intent)
+            }
+            .setNegativeButton(R.string.inicio_cancelar, null)
+            .show()
     }
 
     /** Ya ha escrito hoy: ocultamos el formulario y mostramos la tarjeta de "hecho". */
@@ -136,7 +268,7 @@ class InicioFragment : Fragment() {
         val ultimoAviso = app.prefs.ultimoAvisoTimestamp
         val aTiempo = ultimoAviso == 0L || ahora - ultimoAviso <= VENTANA_MS
 
-        val entrada = Entrada(timestamp = ahora, aTiempo = aTiempo, animo = animo)
+        val entrada = Entrada(timestamp = ahora, aTiempo = aTiempo, animo = animo, rutaFoto = rutaFoto)
         val respuestas = campos.map { (pregunta, fila) ->
             Respuesta(preguntaId = pregunta.id, texto = fila.etRespuesta.text.toString().trim())
         }
@@ -144,6 +276,7 @@ class InicioFragment : Fragment() {
         binding.btnGuardar.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             app.repository.guardarEntrada(entrada, respuestas)
+            rutaFoto = null   // la foto ya pertenece a la entrada guardada
             val racha = app.repository.calcularRacha()
 
             if (_binding == null) return@launch   // la pantalla ya no existe
@@ -161,6 +294,13 @@ class InicioFragment : Fragment() {
             .selectedItemId = R.id.diarioFragment
     }
 
+    /** Guarda la foto por si Android destruye la pantalla mientras la cámara está abierta. */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(CLAVE_FOTO, rutaFoto)
+        outState.putString(CLAVE_PENDIENTE, fotoPendiente?.absolutePath)
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         campos.clear()
@@ -171,6 +311,9 @@ class InicioFragment : Fragment() {
         /** Minutos que hay para responder desde que salta el aviso sin que cuente como "tarde". */
         private const val VENTANA_MINUTOS = 60L
         private const val VENTANA_MS = VENTANA_MINUTOS * 60 * 1000
+
+        private const val CLAVE_FOTO = "rutaFoto"
+        private const val CLAVE_PENDIENTE = "fotoPendiente"
 
         private val FORMATO_FECHA =
             DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", Locale.forLanguageTag("es-ES"))
