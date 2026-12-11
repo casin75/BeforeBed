@@ -3,14 +3,17 @@
     <style name="Theme.BeforeBed" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/noche_primario</item>
         <item name="colorOnPrimary">@color/noche_fondo</item>
-        <item name="colorSecondary">@color/noche_secundario</item>
-        <item name="colorOnSecondary">@color/negro</item>
         <item name="android:colorBackground">@color/noche_fondo</item>
         <item name="colorSurface">@color/noche_superficie</item>
-        <item name="colorSurfaceContainer">@color/noche_superficie</item>
-        <item name="colorOnSurface">@color/noche_texto</item>
-        <item name="colorOnSurfaceVariant">@color/noche_texto_suave</item>
+        <item name="android:textColorPrimary">@color/noche_texto</item>
+        <item name="android:textColorSecondary">@color/noche_texto_suave</item>
         <item name="android:statusBarColor">@color/noche_fondo</item>
         <item name="android:navigationBarColor">@color/noche_superficie</item>
+    </style>
+
+    <!-- Tarjeta redondeada que se repite en varias pantallas -->
+    <style name="Tarjeta" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/noche_superficie</item>
+        <item name="cardCornerRadius">14dp</item>
     </style>
 </resources>

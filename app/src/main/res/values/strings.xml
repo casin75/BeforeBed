@@ -14,7 +14,6 @@
     <string name="login_subtitulo">Tres preguntas para cerrar el día y quedarte con lo que importa.</string>
     <string name="login_hint_nombre">Tu nombre</string>
     <string name="login_boton_empezar">Empezar</string>
-    <string name="login_pie">Un momento para ti, cada noche.</string>
     <string name="login_error_nombre_vacio">Escribe tu nombre para continuar</string>
 
     <!-- Inicio -->
@@ -22,7 +21,6 @@
     <string name="inicio_saludo">Buenas noches, %1$s</string>
     <string name="inicio_racha_empieza">Escribe esta noche y empieza tu racha.</string>
     <string name="inicio_racha_sigue">Sigue así, cada noche cuenta.</string>
-    <string name="inicio_preguntas_titulo">PREGUNTAS DE HOY</string>
     <string name="inicio_hint_respuesta">Escribe tu respuesta</string>
     <string name="inicio_animo">¿Cómo te has sentido hoy?</string>
     <string name="inicio_guardar">Guardar</string>

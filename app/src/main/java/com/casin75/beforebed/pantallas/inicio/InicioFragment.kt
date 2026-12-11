@@ -119,14 +119,11 @@ class InicioFragment : Fragment() {
     fun mostrarPreguntas() {
         binding.contenedorPreguntas.removeAllViews()
         cajas.clear()
-        var numero = 1
         for (pregunta in preguntas) {
             val caja = InicioItemPreguntaBinding.inflate(layoutInflater, binding.contenedorPreguntas, false)
-            caja.tvNumero.text = "0$numero"
             caja.tvPregunta.text = pregunta.texto
             binding.contenedorPreguntas.addView(caja.root)
             cajas.add(caja)
-            numero++
         }
     }
 
