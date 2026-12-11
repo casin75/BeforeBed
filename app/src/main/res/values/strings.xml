@@ -27,6 +27,7 @@
     <string name="inicio_hecho_titulo">Ya has escrito tu noche de hoy</string>
     <string name="inicio_hecho_sub">Vuelve mañana antes de dormir.</string>
     <string name="inicio_ver_diario">Ver en el diario</string>
+    <string name="inicio_olvidada_titulo">La noche que se te olvidó</string>
     <string name="inicio_foto_titulo">Foto del día (opcional)</string>
     <string name="inicio_foto_hacer">📷 Hacer foto</string>
     <string name="inicio_sin_camara">No hay ninguna app de cámara en este móvil</string>
@@ -40,7 +41,9 @@
     <string name="diario_titulo">Diario</string>
     <string name="diario_vacio">Todavía no hay entradas</string>
     <string name="diario_subtitulo">Tus noches, una a una.</string>
-    <string name="diario_ir_a_dia">Ir a un día</string>
+    <string name="diario_anadir">Añadir una noche olvidada</string>
+    <string name="diario_olvidada_titulo">¿Qué noche se te olvidó?</string>
+    <string name="diario_olvidada_ninguna">Ya tienes escritas las últimas 3 noches</string>
     <string name="diario_tarde">Tarde</string>
     <string name="diario_grafica">¿Cómo de feliz soy?</string>
     <string name="diario_media">Media de tus últimas noches: %1$.1f ⭐</string>
@@ -65,4 +68,6 @@
     <string name="ajustes_notif_titulo">Es hora de Before Bed</string>
     <string name="ajustes_notif_texto">Responde tus 3 preguntas de hoy antes de dormir</string>
     <string name="ajustes_sin_permiso">Sin permiso no se pueden mostrar avisos</string>
+    <string name="ajustes_cerrar_sesion">Cerrar sesión</string>
+    <string name="ajustes_cerrar_sesion_mensaje">Tendrás que volver a escribir tu nombre. Las noches de tu diario no se borran.</string>
 </resources>

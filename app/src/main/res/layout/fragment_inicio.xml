@@ -25,6 +25,7 @@
 
         <!-- Racha -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardRacha"
             style="@style/Tarjeta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

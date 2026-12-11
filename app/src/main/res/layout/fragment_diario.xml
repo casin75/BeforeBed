@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Diario: título, botón calendario y lista de noches -->
+<!-- Diario: título, botón "+" para una noche olvidada, gráfica y lista de noches -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -20,13 +20,14 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
+        <!-- "+": escribir una noche que se te olvidó (máximo 3 días atrás) -->
         <ImageButton
-            android:id="@+id/btnIrADia"
+            android:id="@+id/btnAnadir"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="@android:color/transparent"
-            android:contentDescription="@string/diario_ir_a_dia"
-            android:src="@drawable/ic_calendario" />
+            android:contentDescription="@string/diario_anadir"
+            android:src="@drawable/ic_anadir" />
     </LinearLayout>
 
     <TextView

@@ -1,10 +1,11 @@
 package com.casin75.beforebed.pantallas.diario
 
-import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -14,6 +15,7 @@ import com.casin75.beforebed.R
 import com.casin75.beforebed.databinding.FragmentDiarioBinding
 import com.casin75.beforebed.datos.Entrada
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -45,7 +47,7 @@ class DiarioFragment : Fragment() {
             mostrarGrafica(lista)
         }
 
-        binding.btnIrADia.setOnClickListener { elegirDia() }
+        binding.btnAnadir.setOnClickListener { elegirNocheOlvidada() }
     }
 
     // Pone la lista en pantalla (o el mensaje de "vacío")
@@ -81,22 +83,42 @@ class DiarioFragment : Fragment() {
         binding.tvMedia.text = getString(R.string.diario_media, suma.toFloat() / animos.size)
     }
 
-    // DatePickerDialog: elegir un día y ver solo las entradas de ese día
-    fun elegirDia() {
-        val dialogo = DatePickerDialog(requireContext())
-        dialogo.setOnDateSetListener { _, anio, mes, dia ->
-            val elegido = String.format("%02d/%02d/%04d", dia, mes + 1, anio)   // los meses van de 0 a 11
+    // AlertDialog con las noches de los últimos 3 días que no tienen entrada.
+    // Al elegir una, se abre el formulario de Inicio para escribir esa noche.
+    fun elegirNocheOlvidada() {
+        val formatoDia = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+        val formatoBonito = SimpleDateFormat("EEEE, d 'de' MMMM", Locale.forLanguageTag("es-ES"))
 
-            val delDia = mutableListOf<Entrada>()
-            for (entrada in todas) {
-                val fecha = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(entrada.timestamp))
-                if (fecha == elegido) {
-                    delDia.add(entrada)
-                }
-            }
-            mostrar(delDia)
+        // Días que ya tienen entrada
+        val diasEscritos = mutableListOf<String>()
+        for (entrada in todas) {
+            diasEscritos.add(formatoDia.format(Date(entrada.timestamp)))
         }
-        dialogo.show()
+
+        // Ayer, anteayer y hace 3 días: solo los que están vacíos
+        val diasAtras = mutableListOf<Int>()
+        val textos = mutableListOf<String>()
+        for (n in 1..3) {
+            val calendario = Calendar.getInstance()
+            calendario.add(Calendar.DAY_OF_YEAR, -n)
+            if (!diasEscritos.contains(formatoDia.format(calendario.time))) {
+                diasAtras.add(n)
+                textos.add(formatoBonito.format(calendario.time).replaceFirstChar { it.uppercase() })
+            }
+        }
+
+        if (diasAtras.isEmpty()) {
+            Toast.makeText(requireContext(), R.string.diario_olvidada_ninguna, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.diario_olvidada_titulo)
+            .setItems(textos.toTypedArray()) { _, elegido ->
+                findNavController().navigate(R.id.action_diario_to_registro, bundleOf("diasAtras" to diasAtras[elegido]))
+            }
+            .setNegativeButton(R.string.ajustes_cancelar, null)
+            .show()
     }
 
     // Ir a la pantalla Detalle pasándole el id de la entrada

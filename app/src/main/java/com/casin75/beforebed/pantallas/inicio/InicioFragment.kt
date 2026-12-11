@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.casin75.beforebed.BeforeBedApp
 import com.casin75.beforebed.R
 import com.casin75.beforebed.databinding.FragmentInicioBinding
@@ -38,6 +39,7 @@ class InicioFragment : Fragment() {
     var preguntas: List<Pregunta> = listOf()
     val cajas = mutableListOf<InicioItemPreguntaBinding>()   // una caja de texto por pregunta
     var rutaFoto: String? = null                             // foto de hoy (si se ha hecho)
+    var diasAtras = 0                                        // 0 = hoy; 1, 2 o 3 = noche olvidada (viene del Diario)
 
     // Pide el permiso de cámara; si lo da, abrimos la cámara
     val pedirPermisoCamara = registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
@@ -67,16 +69,27 @@ class InicioFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         app = requireActivity().application as BeforeBedApp
+        diasAtras = arguments?.getInt("diasAtras") ?: 0
 
-        // "Buenas noches, Carlos" y la fecha de hoy
-        binding.tvSaludo.text = getString(R.string.inicio_saludo, app.prefs.nombre)
-        binding.tvFecha.text = SimpleDateFormat("EEEE, d 'de' MMMM", Locale.forLanguageTag("es-ES")).format(Date())
+        // La fecha de la noche que se escribe ("Jueves, 11 de diciembre")
+        binding.tvFecha.text = SimpleDateFormat("EEEE, d 'de' MMMM", Locale.forLanguageTag("es-ES")).format(Date(momento()))
             .replaceFirstChar { it.uppercase() }
+
+        if (diasAtras == 0) {
+            binding.tvSaludo.text = getString(R.string.inicio_saludo, app.prefs.nombre)   // "Buenas noches, Carlos"
+        } else {
+            binding.tvSaludo.text = getString(R.string.inicio_olvidada_titulo)            // "La noche que se te olvidó"
+            binding.cardRacha.visibility = View.GONE
+        }
 
         binding.btnGuardar.setOnClickListener { guardar() }
         binding.btnFoto.setOnClickListener { pulsarFoto() }
         binding.btnVerDiario.setOnClickListener {
-            requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId = R.id.diarioFragment
+            if (diasAtras == 0) {
+                requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId = R.id.diarioFragment
+            } else {
+                findNavController().navigateUp()   // volver al Diario
+            }
         }
 
         cargarDatos()
@@ -97,10 +110,10 @@ class InicioFragment : Fragment() {
                 binding.tvRachaSub.text = getString(R.string.inicio_racha_sigue)
             }
 
-            // ¿Ya ha escrito hoy?
+            // ¿Ya ha escrito esa noche? (hoy, o la noche olvidada)
             var yaEscribioHoy = false
             for (fecha in fechas) {
-                if (dia(fecha) == dia(System.currentTimeMillis())) {
+                if (dia(fecha) == dia(momento())) {
                     yaEscribioHoy = true
                 }
             }
@@ -152,7 +165,7 @@ class InicioFragment : Fragment() {
     fun archivoFoto(): File {
         val carpeta = File(requireContext().filesDir, "fotos")
         carpeta.mkdirs()
-        val hoy = SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date())
+        val hoy = SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date(momento()))
         return File(carpeta, "foto_$hoy.jpg")
     }
 
@@ -174,10 +187,14 @@ class InicioFragment : Fragment() {
             return
         }
 
-        // Estilo BeReal: si responde más de 1 hora después del aviso, llega "tarde"
-        val ahora = System.currentTimeMillis()
+        // Estilo BeReal: si responde más de 1 hora después del aviso, llega "tarde".
+        // Una noche olvidada siempre cuenta como "tarde".
+        val ahora = momento()
         val ultimoAviso = app.prefs.ultimoAviso
-        val aTiempo = ultimoAviso == 0L || ahora - ultimoAviso <= 60 * 60 * 1000
+        var aTiempo = ultimoAviso == 0L || ahora - ultimoAviso <= 60 * 60 * 1000
+        if (diasAtras > 0) {
+            aTiempo = false
+        }
 
         lifecycleScope.launch {
             // 1. Guardamos la entrada y nos devuelve su id
@@ -192,8 +209,19 @@ class InicioFragment : Fragment() {
             app.dao.guardarRespuestas(respuestas)
 
             Toast.makeText(requireContext(), R.string.inicio_guardada, Toast.LENGTH_SHORT).show()
-            cargarDatos()   // ahora saldrá "Ya has escrito tu noche de hoy"
+            if (diasAtras == 0) {
+                cargarDatos()                      // ahora saldrá "Ya has escrito tu noche de hoy"
+            } else {
+                findNavController().navigateUp()   // noche olvidada: volvemos al Diario
+            }
         }
+    }
+
+    // Momento de la noche que se escribe: ahora, o la misma hora de hace 1, 2 o 3 días
+    fun momento(): Long {
+        val calendario = Calendar.getInstance()
+        calendario.add(Calendar.DAY_OF_YEAR, -diasAtras)
+        return calendario.timeInMillis
     }
 
     // Días seguidos escribiendo, contando hacia atrás desde hoy (o desde ayer si hoy aún no)
