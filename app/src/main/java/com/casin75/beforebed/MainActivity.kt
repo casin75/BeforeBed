@@ -3,47 +3,37 @@ package com.casin75.beforebed
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.casin75.beforebed.databinding.ActivityMainBinding
 
-/**
- * Única Activity de la app. Contiene:
- *  - Un NavHostFragment donde se van cambiando las pantallas (fragments).
- *  - El menú inferior (BottomNavigation): Inicio · Diario · Ajustes.
- */
+// Única Activity: contiene las pantallas (fragments) y el menú de abajo
 class MainActivity : AppCompatActivity() {
-
-    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
+        val binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val navHost = supportFragmentManager
-            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHost.navController
 
-        // Conecta el menú inferior con el nav_graph (los id del menú = id de los destinos)
+        // Conecta el menú de abajo con las pantallas del nav_graph
         binding.bottomNav.setupWithNavController(navController)
 
-        // El menú inferior se oculta en Login y en Detalle
+        // En Login y en Detalle no se ve el menú de abajo
         navController.addOnDestinationChangedListener { _, destino, _ ->
-            binding.bottomNav.visibility = when (destino.id) {
-                R.id.loginFragment, R.id.detalleFragment -> View.GONE
-                else -> View.VISIBLE
+            if (destino.id == R.id.loginFragment || destino.id == R.id.detalleFragment) {
+                binding.bottomNav.visibility = View.GONE
+            } else {
+                binding.bottomNav.visibility = View.VISIBLE
             }
         }
 
-        // Si el usuario todavía no se ha registrado, empezamos en Login
+        // Si todavía no hay nombre guardado, empezamos en Login
         val prefs = (application as BeforeBedApp).prefs
-        if (savedInstanceState == null && !prefs.hayUsuario()) {
-            val opciones = NavOptions.Builder()
-                .setPopUpTo(R.id.inicioFragment, true)   // quita Inicio de la pila
-                .build()
-            navController.navigate(R.id.loginFragment, null, opciones)
+        if (savedInstanceState == null && prefs.nombre.isEmpty()) {
+            navController.navigate(R.id.action_inicio_to_login)
         }
     }
 }

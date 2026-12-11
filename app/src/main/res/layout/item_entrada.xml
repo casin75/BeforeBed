@@ -62,22 +62,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tvFecha" />
 
-        <!-- Vista previa: el principio de la primera respuesta -->
-        <TextView
-            android:id="@+id/tvVistaPrevia"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:layout_marginEnd="24dp"
-            android:ellipsize="end"
-            android:lineSpacingExtra="2dp"
-            android:maxLines="2"
-            android:textColor="@color/noche_texto_suave"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvFecha" />
-
         <!-- Ánimo de 1 a 5 estrellas (solo para mostrar, no se puede tocar) -->
         <RatingBar
             android:id="@+id/ratingAnimo"
@@ -91,7 +75,7 @@
             android:progressTint="@color/noche_secundario"
             android:stepSize="1"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvVistaPrevia" />
+            app:layout_constraintTop_toBottomOf="@id/tvFecha" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

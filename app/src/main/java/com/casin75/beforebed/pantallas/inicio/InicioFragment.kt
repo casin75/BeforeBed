@@ -1,0 +1,217 @@
+package com.casin75.beforebed.pantallas.inicio
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.casin75.beforebed.BeforeBedApp
+import com.casin75.beforebed.R
+import com.casin75.beforebed.databinding.FragmentInicioBinding
+import com.casin75.beforebed.databinding.InicioItemPreguntaBinding
+import com.casin75.beforebed.datos.Entrada
+import com.casin75.beforebed.datos.Pregunta
+import com.casin75.beforebed.datos.Respuesta
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import kotlinx.coroutines.launch
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+
+// Pantalla "Inicio": saludo, racha, preguntas de hoy, ánimo y foto del día
+class InicioFragment : Fragment() {
+
+    lateinit var binding: FragmentInicioBinding
+    lateinit var app: BeforeBedApp
+
+    var preguntas: List<Pregunta> = listOf()
+    val cajas = mutableListOf<InicioItemPreguntaBinding>()   // una caja de texto por pregunta
+    var rutaFoto: String? = null                             // foto ya hecha
+    var fotoNueva: File? = null                              // donde la cámara guarda la foto
+
+    // Pide el permiso de cámara; si lo da, abrimos la cámara
+    val pedirPermisoCamara = registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
+        if (concedido) {
+            abrirCamara()
+        } else {
+            Toast.makeText(requireContext(), R.string.inicio_foto_permiso_denegado, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // Abre la cámara; "hecha" es true si el usuario hizo la foto
+    val hacerFoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { hecha ->
+        val archivo = fotoNueva
+        if (hecha && archivo != null) {
+            rutaFoto = archivo.absolutePath
+            binding.ivFoto.setImageURI(Uri.fromFile(archivo))
+            binding.ivFoto.visibility = View.VISIBLE
+        }
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        binding = FragmentInicioBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        app = requireActivity().application as BeforeBedApp
+
+        // "Buenas noches, Carlos" y la fecha de hoy
+        binding.tvSaludo.text = getString(R.string.inicio_saludo, app.prefs.nombre)
+        binding.tvFecha.text = SimpleDateFormat("EEEE, d 'de' MMMM", Locale.forLanguageTag("es-ES")).format(Date())
+            .replaceFirstChar { it.uppercase() }
+
+        binding.btnGuardar.setOnClickListener { guardar() }
+        binding.btnFoto.setOnClickListener { pulsarFoto() }
+        binding.btnVerDiario.setOnClickListener {
+            requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId = R.id.diarioFragment
+        }
+
+        cargarDatos()
+    }
+
+    // Lee la base de datos y decide qué enseñar
+    fun cargarDatos() {
+        lifecycleScope.launch {
+            val fechas = app.dao.fechas()
+            preguntas = app.dao.preguntas()
+
+            // Racha
+            val racha = calcularRacha(fechas)
+            binding.tvRacha.text = resources.getQuantityString(R.plurals.inicio_racha, racha, racha)
+            if (racha == 0) {
+                binding.tvRachaSub.text = getString(R.string.inicio_racha_empieza)
+            } else {
+                binding.tvRachaSub.text = getString(R.string.inicio_racha_sigue)
+            }
+
+            // ¿Ya ha escrito hoy?
+            var yaEscribioHoy = false
+            for (fecha in fechas) {
+                if (dia(fecha) == dia(System.currentTimeMillis())) {
+                    yaEscribioHoy = true
+                }
+            }
+
+            if (yaEscribioHoy) {
+                binding.grupoFormulario.visibility = View.GONE
+                binding.cardHecho.visibility = View.VISIBLE
+            } else {
+                binding.grupoFormulario.visibility = View.VISIBLE
+                binding.cardHecho.visibility = View.GONE
+                mostrarPreguntas()
+            }
+        }
+    }
+
+    // Crea una caja de texto por cada pregunta (inicio_item_pregunta.xml)
+    fun mostrarPreguntas() {
+        binding.contenedorPreguntas.removeAllViews()
+        cajas.clear()
+        var numero = 1
+        for (pregunta in preguntas) {
+            val caja = InicioItemPreguntaBinding.inflate(layoutInflater, binding.contenedorPreguntas, false)
+            caja.tvNumero.text = "0$numero"
+            caja.tvPregunta.text = pregunta.texto
+            binding.contenedorPreguntas.addView(caja.root)
+            cajas.add(caja)
+            numero++
+        }
+    }
+
+    // Botón foto: si ya hay permiso abrimos la cámara, si no lo pedimos
+    fun pulsarFoto() {
+        val permiso = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
+        if (permiso == PackageManager.PERMISSION_GRANTED) {
+            abrirCamara()
+        } else {
+            pedirPermisoCamara.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    // La cámara es otra app: le damos un archivo nuestro a través del FileProvider
+    fun abrirCamara() {
+        val carpeta = File(requireContext().filesDir, "fotos")
+        carpeta.mkdirs()
+        val archivo = File(carpeta, "foto_${System.currentTimeMillis()}.jpg")
+        val uri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.fileprovider", archivo)
+        fotoNueva = archivo
+        hacerFoto.launch(uri)
+    }
+
+    // Comprueba los datos y guarda la noche en la base de datos
+    fun guardar() {
+        // Todas las preguntas tienen que tener respuesta
+        for (caja in cajas) {
+            if (caja.etRespuesta.text.toString().isBlank()) {
+                caja.tilRespuesta.error = getString(R.string.inicio_error_respuesta)
+                return
+            }
+            caja.tilRespuesta.error = null
+        }
+
+        // El ánimo es obligatorio
+        val animo = binding.ratingAnimo.rating.toInt()
+        if (animo == 0) {
+            Toast.makeText(requireContext(), R.string.inicio_error_animo, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // Estilo BeReal: si responde más de 1 hora después del aviso, llega "tarde"
+        val ahora = System.currentTimeMillis()
+        val ultimoAviso = app.prefs.ultimoAviso
+        val aTiempo = ultimoAviso == 0L || ahora - ultimoAviso <= 60 * 60 * 1000
+
+        lifecycleScope.launch {
+            // 1. Guardamos la entrada y nos devuelve su id
+            val entrada = Entrada(timestamp = ahora, aTiempo = aTiempo, animo = animo, rutaFoto = rutaFoto)
+            val id = app.dao.guardarEntrada(entrada)
+
+            // 2. Guardamos las respuestas con ese id
+            val respuestas = mutableListOf<Respuesta>()
+            for (i in preguntas.indices) {
+                respuestas.add(Respuesta(entradaId = id, preguntaId = preguntas[i].id, texto = cajas[i].etRespuesta.text.toString()))
+            }
+            app.dao.guardarRespuestas(respuestas)
+
+            Toast.makeText(requireContext(), R.string.inicio_guardada, Toast.LENGTH_SHORT).show()
+            cargarDatos()   // ahora saldrá "Ya has escrito tu noche de hoy"
+        }
+    }
+
+    // Días seguidos escribiendo, contando hacia atrás desde hoy (o desde ayer si hoy aún no)
+    fun calcularRacha(fechas: List<Long>): Int {
+        val dias = mutableListOf<String>()
+        for (fecha in fechas) {
+            dias.add(dia(fecha))
+        }
+
+        val calendario = Calendar.getInstance()
+        if (!dias.contains(dia(calendario.timeInMillis))) {
+            calendario.add(Calendar.DAY_OF_YEAR, -1)
+        }
+
+        var racha = 0
+        while (dias.contains(dia(calendario.timeInMillis))) {
+            racha++
+            calendario.add(Calendar.DAY_OF_YEAR, -1)
+        }
+        return racha
+    }
+
+    // Pasa milisegundos a "07/12/2026" para comparar días
+    fun dia(milisegundos: Long): String {
+        return SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(milisegundos))
+    }
+}

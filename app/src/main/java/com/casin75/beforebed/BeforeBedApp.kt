@@ -1,28 +1,21 @@
 package com.casin75.beforebed
 
 import android.app.Application
-import com.casin75.beforebed.notificaciones.NotificacionHelper
-import com.casin75.beforebed.data.db.AppDatabase
-import com.casin75.beforebed.data.prefs.PrefsManager
-import com.casin75.beforebed.data.repo.EntradaRepository
+import com.casin75.beforebed.datos.BaseDatos
+import com.casin75.beforebed.datos.Preferencias
+import com.casin75.beforebed.notificaciones.Avisos
 
-/**
- * Clase Application: se crea una sola vez al abrir la app.
- * Aquí guardamos la base de datos, el repositorio y las preferencias
- * para poder usarlos desde cualquier pantalla:
- *
- *   val app = requireActivity().application as BeforeBedApp
- *   app.repository ...
- */
+// Se crea una sola vez al abrir la app. Desde cualquier pantalla:
+//   val app = requireActivity().application as BeforeBedApp
+//   app.dao     → base de datos
+//   app.prefs   → nombre y ajustes
 class BeforeBedApp : Application() {
 
-    val database by lazy { AppDatabase.getInstance(this) }
-    val repository by lazy { EntradaRepository(database.entradaDao(), database.preguntaDao(), database) }
-    val prefs by lazy { PrefsManager(this) }
+    val dao by lazy { BaseDatos.crear(this).dao() }
+    val prefs by lazy { Preferencias(this) }
 
-    // Al abrir la app, deja programado el aviso de cada noche (si está activado)
     override fun onCreate() {
         super.onCreate()
-        NotificacionHelper.programar(this)
+        Avisos.programar(this)     // deja programado el aviso de cada noche
     }
 }
