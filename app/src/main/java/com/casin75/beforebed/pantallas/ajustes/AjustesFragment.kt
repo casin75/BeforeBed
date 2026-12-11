@@ -91,14 +91,14 @@ class AjustesFragment : Fragment() {
             .show()
     }
 
-    // AlertDialog de confirmación: se borra el nombre y se vuelve al Login.
-    // Las noches del diario NO se borran.
+    // AlertDialog de confirmación: se cierra la sesión y se vuelve al Login.
+    // La cuenta y las noches del diario NO se borran.
     fun cerrarSesion() {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.ajustes_cerrar_sesion)
             .setMessage(R.string.ajustes_cerrar_sesion_mensaje)
             .setPositiveButton(R.string.ajustes_cerrar_sesion) { _, _ ->
-                app.prefs.nombre = ""
+                app.prefs.sesionIniciada = false
                 // Ir a Login quitando todas las pantallas de la pila (no se puede volver con "atrás")
                 val opciones = NavOptions.Builder().setPopUpTo(R.id.nav_graph, true).build()
                 findNavController().navigate(R.id.loginFragment, null, opciones)

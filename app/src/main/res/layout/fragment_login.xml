@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Login: logo, título, nombre y botón Empezar -->
+<!-- Login: logo, título, correo, contraseña, nombre (solo al crear la cuenta) y botón -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -31,10 +31,29 @@
         android:textColor="?android:textColorSecondary" />
 
     <EditText
-        android:id="@+id/etNombre"
+        android:id="@+id/etEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
+        android:autofillHints="emailAddress"
+        android:hint="@string/login_hint_email"
+        android:inputType="textEmailAddress" />
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:autofillHints="password"
+        android:hint="@string/login_hint_password"
+        android:inputType="textPassword" />
+
+    <!-- Solo al crear la cuenta -->
+    <EditText
+        android:id="@+id/etNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:hint="@string/login_hint_nombre"
         android:inputType="textPersonName|textCapWords" />
 
@@ -51,4 +70,13 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/login_boton_empezar" />
+
+    <!-- Solo al entrar: por si es otra persona o no recuerda la contraseña -->
+    <Button
+        android:id="@+id/btnOtraCuenta"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/login_otra_cuenta"
+        android:visibility="gone" />
 </LinearLayout>
