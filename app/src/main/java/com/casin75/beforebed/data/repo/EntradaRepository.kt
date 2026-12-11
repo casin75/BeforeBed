@@ -32,6 +32,15 @@ class EntradaRepository(
 
     suspend fun borrar(entrada: Entrada) = entradaDao.borrar(entrada)
 
+    /** true si ya hay alguna entrada guardada hoy (la usa Inicio). */
+    suspend fun haRespondidoHoy(): Boolean {
+        val zona = ZoneId.systemDefault()
+        val hoy = LocalDate.now(zona)
+        val desde = hoy.atStartOfDay(zona).toInstant().toEpochMilli()
+        val hasta = hoy.plusDays(1).atStartOfDay(zona).toInstant().toEpochMilli() - 1
+        return entradaDao.obtenerEntre(desde, hasta).isNotEmpty()
+    }
+
     /**
      * Guarda una entrada con sus respuestas.
      * Primero inserta la entrada para conocer su id y luego las respuestas con ese id.
