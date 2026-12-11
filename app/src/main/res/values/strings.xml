@@ -53,7 +53,11 @@
     <string name="diario_olvidada_ninguna">Ya tienes escritas las últimas 3 noches</string>
     <string name="diario_tarde">Tarde</string>
     <string name="diario_grafica">¿Cómo de feliz soy?</string>
-    <string name="diario_media">Media de tus últimas noches: %1$.1f ⭐</string>
+    <string name="diario_media_sin_noches">Esta semana todavía no has escrito ninguna noche</string>
+    <plurals name="diario_media_semana">
+        <item quantity="one">Felicidad media esta semana: %1$.1f ⭐ (%2$d noche)</item>
+        <item quantity="other">Felicidad media esta semana: %1$.1f ⭐ (%2$d noches)</item>
+    </plurals>
 
     <!-- Detalle -->
     <string name="detalle_borrar">Borrar entrada</string>
