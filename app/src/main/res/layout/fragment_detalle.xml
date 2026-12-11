@@ -1,49 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla Detalle (Figma "04 · Detalle"): cabecera con fecha, foto, respuestas, ánimo y borrar -->
+<!-- Detalle: fecha, foto, respuestas, ánimo y botón borrar -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="20dp"
-        android:paddingBottom="24dp">
+        android:padding="20dp">
 
-        <!-- Cabecera: botón atrás + "Lunes, 7 dic" + etiqueta Tarde -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
+            <ImageButton
                 android:id="@+id/btnAtras"
-                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
                 android:contentDescription="@string/detalle_atras"
-                android:insetLeft="0dp"
-                android:insetTop="0dp"
-                android:insetRight="0dp"
-                android:insetBottom="0dp"
-                app:backgroundTint="@color/noche_superficie"
-                app:icon="@drawable/detalle_ic_atras"
-                app:iconSize="20dp"
-                app:iconTint="@color/noche_texto"
-                app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium" />
+                android:src="@drawable/ic_atras" />
 
             <TextView
                 android:id="@+id/tvFecha"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:textColor="@color/noche_texto"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -51,97 +36,50 @@
                 android:id="@+id/tvTarde"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/diario_fondo_etiqueta"
+                android:background="@drawable/fondo_tarde"
                 android:paddingHorizontal="8dp"
-                android:paddingVertical="2dp"
                 android:text="@string/diario_tarde"
-                android:textColor="@color/diario_tarde_texto"
-                android:textSize="11sp"
-                android:visibility="gone" />
+                android:textColor="@color/tarde_texto" />
         </LinearLayout>
 
-        <!-- Foto de la noche (solo si la hay), con esquinas redondeadas -->
-        <com.google.android.material.imageview.ShapeableImageView
+        <ImageView
             android:id="@+id/ivFoto"
             android:layout_width="match_parent"
             android:layout_height="180dp"
             android:layout_marginTop="16dp"
             android:contentDescription="@string/detalle_foto"
             android:scaleType="centerCrop"
-            android:visibility="gone"
-            app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large" />
+            android:visibility="gone" />
 
-        <!-- Tarjeta con las 3 preguntas y sus respuestas (se rellenan por código) -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Aquí se añade una fila por respuesta (detalle_item_respuesta.xml) -->
+        <LinearLayout
+            android:id="@+id/contenedorRespuestas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/noche_superficie"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
+            android:orientation="vertical" />
 
-            <LinearLayout
-                android:id="@+id/contenedorRespuestas"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="16dp"
-                android:paddingTop="14dp"
-                android:paddingBottom="2dp" />
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Tarjeta "¿Cómo te has sentido?" -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/noche_superficie"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/detalle_animo"
-                    android:textColor="@color/noche_texto"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <RatingBar
-                    android:id="@+id/ratingAnimo"
-                    style="?android:attr/ratingBarStyleSmall"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:isIndicator="true"
-                    android:numStars="5"
-                    android:progressBackgroundTint="@color/noche_texto_suave"
-                    android:progressTint="@color/noche_secundario"
-                    android:stepSize="1" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Borrar (pide confirmación con un diálogo) -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBorrar"
-            style="@style/Widget.Material3.Button.TextButton.Icon"
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="20dp"
-            android:text="@string/detalle_borrar"
-            android:textColor="@color/detalle_coral"
-            app:icon="@drawable/detalle_ic_borrar"
-            app:iconSize="18dp"
-            app:iconTint="@color/detalle_coral" />
+            android:text="@string/detalle_animo"
+            android:textStyle="bold" />
 
+        <RatingBar
+            android:id="@+id/ratingAnimo"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:numStars="5"
+            android:progressTint="@color/luna" />
+
+        <Button
+            android:id="@+id/btnBorrar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/rojo"
+            android:text="@string/detalle_borrar" />
     </LinearLayout>
 </ScrollView>

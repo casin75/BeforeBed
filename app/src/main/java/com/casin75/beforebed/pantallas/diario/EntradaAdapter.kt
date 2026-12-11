@@ -1,11 +1,11 @@
-package com.casin75.beforebed.ui.diario.adapter
+package com.casin75.beforebed.pantallas.diario
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.casin75.beforebed.data.model.Entrada
 import com.casin75.beforebed.databinding.ItemEntradaBinding
+import com.casin75.beforebed.datos.Entrada
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -31,7 +31,6 @@ class EntradaAdapter(
 
         holder.binding.tvFecha.text = formatearFecha(entrada.timestamp)
         holder.binding.ratingAnimo.rating = entrada.animo.toFloat()
-        holder.binding.tvVistaPrevia.visibility = View.GONE
 
         // "Tarde" solo sale si no respondió a tiempo
         if (entrada.aTiempo) {

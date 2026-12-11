@@ -1,4 +1,4 @@
-package com.casin75.beforebed.ui.diario
+package com.casin75.beforebed.pantallas.diario
 
 import android.app.DatePickerDialog
 import android.os.Bundle
@@ -11,11 +11,11 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.casin75.beforebed.BeforeBedApp
 import com.casin75.beforebed.R
-import com.casin75.beforebed.data.model.Entrada
 import com.casin75.beforebed.databinding.FragmentDiarioBinding
-import com.casin75.beforebed.ui.diario.adapter.EntradaAdapter
+import com.casin75.beforebed.datos.Entrada
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Locale
 
 // Pantalla "Diario": lista de todas las noches guardadas
 class DiarioFragment : Fragment() {
@@ -38,10 +38,11 @@ class DiarioFragment : Fragment() {
         binding.rvEntradas.adapter = adapter
 
         // Cuando cambian las entradas en la base de datos, se pinta la lista
-        val repository = (requireActivity().application as BeforeBedApp).repository
-        repository.entradas.observe(viewLifecycleOwner) { lista ->
+        val app = requireActivity().application as BeforeBedApp
+        app.dao.entradas().observe(viewLifecycleOwner) { lista ->
             todas = lista
             mostrar(lista)
+            mostrarGrafica(lista)
         }
 
         binding.btnIrADia.setOnClickListener { elegirDia() }
@@ -59,6 +60,27 @@ class DiarioFragment : Fragment() {
         }
     }
 
+    // Gráfica con el ánimo de las últimas 14 noches y su media
+    fun mostrarGrafica(lista: List<Entrada>) {
+        // La lista viene de la más nueva a la más antigua: cogemos 14 y les damos la vuelta
+        val ultimas = lista.take(14).reversed()
+
+        if (ultimas.isEmpty()) {
+            binding.cardGrafica.visibility = View.GONE
+            return
+        }
+        binding.cardGrafica.visibility = View.VISIBLE
+
+        val animos = mutableListOf<Int>()
+        var suma = 0
+        for (entrada in ultimas) {
+            animos.add(entrada.animo)
+            suma += entrada.animo
+        }
+        binding.grafica.valores = animos
+        binding.tvMedia.text = getString(R.string.diario_media, suma.toFloat() / animos.size)
+    }
+
     // DatePickerDialog: elegir un día y ver solo las entradas de ese día
     fun elegirDia() {
         val dialogo = DatePickerDialog(requireContext())
@@ -67,7 +89,7 @@ class DiarioFragment : Fragment() {
 
             val delDia = mutableListOf<Entrada>()
             for (entrada in todas) {
-                val fecha = SimpleDateFormat("dd/MM/yyyy").format(Date(entrada.timestamp))
+                val fecha = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(entrada.timestamp))
                 if (fecha == elegido) {
                     delDia.add(entrada)
                 }

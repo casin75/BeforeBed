@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Menú inferior. IMPORTANTE: cada id coincide con un destino del nav_graph -->
+<!-- Menú de abajo: cada id es el de una pantalla del nav_graph -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/inicioFragment"
