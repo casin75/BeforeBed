@@ -1,13 +1,8 @@
-# Android Studio / Gradle
-*.iml
+# Archivos que genera Android Studio y no se suben a GitHub
 .gradle/
-/local.properties
-/.idea/
-.DS_Store
-/build/
-/captures
-.externalNativeBuild
-.cxx
-/.kotlin/
+.idea/
+.kotlin/
+build/
+local.properties
+*.iml
 *.apk
-*.aab

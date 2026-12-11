@@ -2,7 +2,7 @@ package com.casin75.beforebed.datos
 
 import android.content.Context
 
-// Datos pequeños guardados con SharedPreferences: nombre y ajustes del aviso
+// Datos pequeños guardados con SharedPreferences: nombre y ajustes
 class Preferencias(context: Context) {
 
     private val prefs = context.getSharedPreferences("beforebed_prefs", Context.MODE_PRIVATE)
@@ -22,6 +22,10 @@ class Preferencias(context: Context) {
     var minutoAviso: Int
         get() = prefs.getInt("minuto_aviso", 0)
         set(valor) = prefs.edit().putInt("minuto_aviso", valor).apply()
+
+    var modoOscuro: Boolean
+        get() = prefs.getBoolean("modo_oscuro", true)
+        set(valor) = prefs.edit().putBoolean("modo_oscuro", valor).apply()
 
     // Cuándo saltó el último aviso (para saber si se responde tarde)
     var ultimoAviso: Long

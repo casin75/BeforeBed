@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mapa de pantallas de la app y cómo se conectan -->
+<!-- Mapa de pantallas de la app y cómo se pasa de una a otra -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
     app:startDestination="@id/inicioFragment">
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.casin75.beforebed.pantallas.login.LoginFragment"
-        android:label="@string/login_titulo"
-        tools:layout="@layout/fragment_login">
-        <!-- Tras registrarse va a Inicio y Login desaparece de la pila (no se vuelve con "atrás") -->
+        android:name="com.casin75.beforebed.pantallas.login.LoginFragment">
+        <!-- Login → Inicio, y Login se quita de la pila (no se vuelve con "atrás") -->
         <action
             android:id="@+id/action_login_to_inicio"
             app:destination="@id/inicioFragment"
@@ -21,10 +18,8 @@
 
     <fragment
         android:id="@+id/inicioFragment"
-        android:name="com.casin75.beforebed.pantallas.inicio.InicioFragment"
-        android:label="@string/inicio_titulo"
-        tools:layout="@layout/fragment_inicio">
-        <!-- Si no hay usuario, MainActivity manda a Login (y quita Inicio de la pila) -->
+        android:name="com.casin75.beforebed.pantallas.inicio.InicioFragment">
+        <!-- Si no hay usuario: Inicio → Login, y se quita Inicio de la pila -->
         <action
             android:id="@+id/action_inicio_to_login"
             app:destination="@id/loginFragment"
@@ -34,9 +29,7 @@
 
     <fragment
         android:id="@+id/diarioFragment"
-        android:name="com.casin75.beforebed.pantallas.diario.DiarioFragment"
-        android:label="@string/diario_titulo"
-        tools:layout="@layout/fragment_diario">
+        android:name="com.casin75.beforebed.pantallas.diario.DiarioFragment">
         <action
             android:id="@+id/action_diario_to_detalle"
             app:destination="@id/detalleFragment" />
@@ -44,18 +37,9 @@
 
     <fragment
         android:id="@+id/detalleFragment"
-        android:name="com.casin75.beforebed.pantallas.diario.DetalleFragment"
-        android:label="@string/detalle_titulo"
-        tools:layout="@layout/fragment_detalle">
-        <argument
-            android:name="entradaId"
-            app:argType="long" />
-    </fragment>
+        android:name="com.casin75.beforebed.pantallas.diario.DetalleFragment" />
 
     <fragment
         android:id="@+id/ajustesFragment"
-        android:name="com.casin75.beforebed.pantallas.ajustes.AjustesFragment"
-        android:label="@string/ajustes_titulo"
-        tools:layout="@layout/fragment_ajustes" />
-
+        android:name="com.casin75.beforebed.pantallas.ajustes.AjustesFragment" />
 </navigation>

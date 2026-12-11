@@ -11,7 +11,7 @@
         android:layout_width="80dp"
         android:layout_height="80dp"
         android:contentDescription="@string/login_marca"
-        android:src="@drawable/ic_login_luna" />
+        android:src="@drawable/ic_luna" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -42,7 +42,7 @@
         android:id="@+id/tvError"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/noche_secundario"
+        android:textColor="@color/luna"
         android:visibility="gone" />
 
     <Button

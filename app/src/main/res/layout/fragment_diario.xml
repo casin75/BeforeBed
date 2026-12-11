@@ -26,7 +26,7 @@
             android:layout_height="48dp"
             android:background="@android:color/transparent"
             android:contentDescription="@string/diario_ir_a_dia"
-            android:src="@drawable/diario_ic_calendario" />
+            android:src="@drawable/ic_calendario" />
     </LinearLayout>
 
     <TextView
@@ -34,6 +34,41 @@
         android:layout_height="wrap_content"
         android:text="@string/diario_subtitulo"
         android:textColor="?android:textColorSecondary" />
+
+    <!-- Gráfica: ¿cómo de feliz soy? (se oculta si hay menos de 2 noches) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardGrafica"
+        style="@style/Tarjeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/diario_grafica"
+                android:textStyle="bold" />
+
+            <com.casin75.beforebed.pantallas.diario.GraficaAnimo
+                android:id="@+id/grafica"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvMedia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?android:textColorSecondary" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Se ve solo si no hay noches -->
     <TextView
@@ -50,6 +85,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvEntradas"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginTop="16dp" />
 </LinearLayout>

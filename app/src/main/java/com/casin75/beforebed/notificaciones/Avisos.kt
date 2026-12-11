@@ -42,7 +42,7 @@ object Avisos {
         val abrirApp = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
 
         val notificacion = NotificationCompat.Builder(context, "aviso")
-            .setSmallIcon(R.drawable.ic_ajustes_luna)
+            .setSmallIcon(R.drawable.ic_luna)
             .setContentTitle(context.getString(R.string.ajustes_notif_titulo))
             .setContentText(context.getString(R.string.ajustes_notif_texto))
             .setContentIntent(abrirApp)

@@ -1,6 +1,7 @@
 package com.casin75.beforebed.pantallas.inicio
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
@@ -36,8 +37,7 @@ class InicioFragment : Fragment() {
 
     var preguntas: List<Pregunta> = listOf()
     val cajas = mutableListOf<InicioItemPreguntaBinding>()   // una caja de texto por pregunta
-    var rutaFoto: String? = null                             // foto ya hecha
-    var fotoNueva: File? = null                              // donde la cámara guarda la foto
+    var rutaFoto: String? = null                             // foto de hoy (si se ha hecho)
 
     // Pide el permiso de cámara; si lo da, abrimos la cámara
     val pedirPermisoCamara = registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
@@ -50,9 +50,10 @@ class InicioFragment : Fragment() {
 
     // Abre la cámara; "hecha" es true si el usuario hizo la foto
     val hacerFoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { hecha ->
-        val archivo = fotoNueva
-        if (hecha && archivo != null) {
+        if (hecha) {
+            val archivo = archivoFoto()
             rutaFoto = archivo.absolutePath
+            binding.ivFoto.setImageURI(null)                    // para que se recargue si se repite
             binding.ivFoto.setImageURI(Uri.fromFile(archivo))
             binding.ivFoto.visibility = View.VISIBLE
         }
@@ -139,12 +140,20 @@ class InicioFragment : Fragment() {
 
     // La cámara es otra app: le damos un archivo nuestro a través del FileProvider
     fun abrirCamara() {
+        val uri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.fileprovider", archivoFoto())
+        try {
+            hacerFoto.launch(uri)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(requireContext(), R.string.inicio_sin_camara, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // La foto de hoy siempre se guarda en el mismo archivo: files/fotos/foto_20261211.jpg
+    fun archivoFoto(): File {
         val carpeta = File(requireContext().filesDir, "fotos")
         carpeta.mkdirs()
-        val archivo = File(carpeta, "foto_${System.currentTimeMillis()}.jpg")
-        val uri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.fileprovider", archivo)
-        fotoNueva = archivo
-        hacerFoto.launch(uri)
+        val hoy = SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date())
+        return File(carpeta, "foto_$hoy.jpg")
     }
 
     // Comprueba los datos y guarda la noche en la base de datos

@@ -29,10 +29,10 @@
                 android:id="@+id/tvTarde"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/diario_fondo_etiqueta"
+                android:background="@drawable/fondo_tarde"
                 android:paddingHorizontal="8dp"
                 android:text="@string/diario_tarde"
-                android:textColor="@color/diario_tarde_texto" />
+                android:textColor="@color/tarde_texto" />
         </LinearLayout>
 
         <RatingBar
@@ -42,6 +42,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:numStars="5"
-            android:progressTint="@color/noche_secundario" />
+            android:progressTint="@color/luna" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

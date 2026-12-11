@@ -42,6 +42,7 @@ class DiarioFragment : Fragment() {
         app.dao.entradas().observe(viewLifecycleOwner) { lista ->
             todas = lista
             mostrar(lista)
+            mostrarGrafica(lista)
         }
 
         binding.btnIrADia.setOnClickListener { elegirDia() }
@@ -57,6 +58,27 @@ class DiarioFragment : Fragment() {
         } else {
             binding.tvVacio.visibility = View.GONE
         }
+    }
+
+    // Gráfica con el ánimo de las últimas 14 noches y su media
+    fun mostrarGrafica(lista: List<Entrada>) {
+        // La lista viene de la más nueva a la más antigua: cogemos 14 y les damos la vuelta
+        val ultimas = lista.take(14).reversed()
+
+        if (ultimas.size < 2) {
+            binding.cardGrafica.visibility = View.GONE
+            return
+        }
+        binding.cardGrafica.visibility = View.VISIBLE
+
+        val animos = mutableListOf<Int>()
+        var suma = 0
+        for (entrada in ultimas) {
+            animos.add(entrada.animo)
+            suma += entrada.animo
+        }
+        binding.grafica.valores = animos
+        binding.tvMedia.text = getString(R.string.diario_media, suma.toFloat() / animos.size)
     }
 
     // DatePickerDialog: elegir un día y ver solo las entradas de ese día

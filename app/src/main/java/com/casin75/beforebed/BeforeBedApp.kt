@@ -1,6 +1,7 @@
 package com.casin75.beforebed
 
 import android.app.Application
+import androidx.appcompat.app.AppCompatDelegate
 import com.casin75.beforebed.datos.BaseDatos
 import com.casin75.beforebed.datos.Preferencias
 import com.casin75.beforebed.notificaciones.Avisos
@@ -16,6 +17,16 @@ class BeforeBedApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        Avisos.programar(this)     // deja programado el aviso de cada noche
+        aplicarModo(prefs.modoOscuro)   // modo claro u oscuro
+        Avisos.programar(this)           // aviso de cada noche
+    }
+
+    // Cambia toda la app a modo oscuro (true) o claro (false)
+    fun aplicarModo(oscuro: Boolean) {
+        if (oscuro) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        }
     }
 }
