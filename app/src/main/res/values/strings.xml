@@ -22,6 +22,22 @@
     <!-- Inicio -->
     <string name="inicio_titulo">Inicio</string>
     <string name="inicio_saludo">Buenas noches, %1$s</string>
+    <string name="inicio_racha_empieza">Escribe esta noche y empieza tu racha.</string>
+    <string name="inicio_racha_sigue">Sigue así, cada noche cuenta.</string>
+    <string name="inicio_preguntas_titulo">PREGUNTAS DE HOY</string>
+    <string name="inicio_hint_respuesta">Escribe tu respuesta</string>
+    <string name="inicio_animo">¿Cómo te has sentido hoy?</string>
+    <string name="inicio_guardar">Guardar</string>
+    <string name="inicio_guardada">Entrada guardada. ¡Buenas noches! 🌙</string>
+    <string name="inicio_error_respuesta">Responde a esta pregunta</string>
+    <string name="inicio_error_animo">Elige cómo te has sentido (de 1 a 5 estrellas)</string>
+    <string name="inicio_hecho_titulo">Ya has escrito tu noche de hoy</string>
+    <string name="inicio_hecho_sub">Vuelve mañana antes de dormir.</string>
+    <string name="inicio_ver_diario">Ver en el diario</string>
+    <plurals name="inicio_racha">
+        <item quantity="one">%d día seguido</item>
+        <item quantity="other">%d días seguidos</item>
+    </plurals>
 
     <!-- Diario -->
     <string name="diario_titulo">Diario</string>
