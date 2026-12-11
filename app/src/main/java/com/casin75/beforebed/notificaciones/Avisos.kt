@@ -49,9 +49,6 @@ object Avisos {
             .setAutoCancel(true)
             .build()
         NotificationManagerCompat.from(context).notify(1, notificacion)
-
-        // Guardamos cuándo saltó, para saber luego si responde tarde
-        (context.applicationContext as BeforeBedApp).prefs.ultimoAviso = System.currentTimeMillis()
     }
 
     // Programa el aviso para que salte cada día a la hora de Ajustes
