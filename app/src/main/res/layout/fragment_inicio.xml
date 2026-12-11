@@ -1,277 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla Inicio (Figma "02 · Inicio"): saludo, racha, preguntas del día, ánimo y Guardar -->
+<!-- Inicio: saludo, racha, preguntas de hoy, ánimo, foto y Guardar -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/noche_fondo"
-    android:fillViewport="true"
-    tools:context=".pantallas.inicio.InicioFragment">
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="20dp"
-        android:paddingBottom="24dp">
+        android:padding="20dp">
 
-        <!-- Fecha pequeña: "Miércoles, 9 de diciembre" -->
         <TextView
             android:id="@+id/tvFecha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/noche_primario"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            tools:text="Miércoles, 9 de diciembre" />
+            android:textColor="@color/noche_primario" />
 
-        <!-- Saludo: "Buenas noches, Elías" -->
         <TextView
             android:id="@+id/tvSaludo"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="@color/noche_texto"
             android:textSize="28sp"
-            android:textStyle="bold"
-            tools:text="Buenas noches, Elías" />
+            android:textStyle="bold" />
 
-        <!-- Tarjeta de la racha -->
+        <!-- Racha -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Tarjeta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            app:cardBackgroundColor="@color/noche_superficie"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
+            android:layout_marginTop="20dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
 
                 <TextView
+                    android:id="@+id/tvRacha"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:importantForAccessibility="no"
-                    android:text="🔥"
-                    android:textSize="30sp"
-                    tools:ignore="HardcodedText" />
+                    android:textColor="@color/noche_secundario"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvRachaSub"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvRacha"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/noche_secundario"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        tools:text="5 días seguidos" />
-
-                    <TextView
-                        android:id="@+id/tvRachaSub"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:textColor="@color/noche_texto_suave"
-                        android:textSize="13sp"
-                        tools:text="Sigue así, cada noche cuenta." />
-                </LinearLayout>
+                    android:textColor="?android:textColorSecondary" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ===== Formulario de hoy (se oculta si ya ha respondido) ===== -->
+        <!-- Formulario de hoy (se oculta si ya ha escrito) -->
         <LinearLayout
             android:id="@+id/grupoFormulario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:visibility="gone">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:letterSpacing="0.12"
-                android:text="@string/inicio_preguntas_titulo"
-                android:textColor="@color/noche_primario"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <!-- Aquí InicioFragment añade una fila por pregunta (inicio_item_pregunta.xml) -->
+            <!-- Aquí se añade una caja por pregunta (inicio_item_pregunta.xml) -->
             <LinearLayout
                 android:id="@+id/contenedorPreguntas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="20dp"
                 android:orientation="vertical" />
 
-            <!-- Ánimo -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                app:cardBackgroundColor="@color/noche_superficie"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
+                android:text="@string/inicio_animo"
+                android:textStyle="bold" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+            <RatingBar
+                android:id="@+id/ratingAnimo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:progressTint="@color/noche_secundario"
+                android:stepSize="1" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/inicio_animo"
-                        android:textColor="@color/noche_texto"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+            <ImageView
+                android:id="@+id/ivFoto"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="12dp"
+                android:contentDescription="@string/inicio_foto_titulo"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
 
-                    <RatingBar
-                        android:id="@+id/ratingAnimo"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:numStars="5"
-                        android:progressBackgroundTint="@color/noche_texto_suave"
-                        android:progressTint="@color/noche_secundario"
-                        android:rating="0"
-                        android:stepSize="1" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Foto del día (opcional) -->
-            <com.google.android.material.card.MaterialCardView
+            <Button
+                android:id="@+id/btnFoto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardBackgroundColor="@color/noche_superficie"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
+                android:text="@string/inicio_foto_hacer" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <!-- 1. Título -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/inicio_foto_titulo"
-                        android:textColor="@color/noche_texto"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <!-- 2. Vista previa de la foto (oculta hasta que se hace una) -->
-                    <ImageView
-                        android:id="@+id/ivFoto"
-                        android:layout_width="match_parent"
-                        android:layout_height="200dp"
-                        android:layout_marginTop="12dp"
-                        android:contentDescription="@string/inicio_foto_titulo"
-                        android:scaleType="centerCrop"
-                        android:visibility="gone" />
-
-                    <!-- 3. Botón para hacer la foto -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnFoto"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/inicio_foto_hacer"
-                        android:textAllCaps="false" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.button.MaterialButton
+            <Button
                 android:id="@+id/btnGuardar"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="20dp"
-                android:text="@string/inicio_guardar"
-                android:textAllCaps="false"
-                android:textColor="@color/noche_fondo"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/noche_primario"
-                app:cornerRadius="16dp" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/inicio_guardar" />
         </LinearLayout>
 
-        <!-- ===== Ya ha respondido hoy ===== -->
+        <!-- Ya ha escrito hoy -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardHecho"
+            style="@style/Tarjeta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:visibility="gone"
-            app:cardBackgroundColor="@color/noche_superficie"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
+            android:layout_marginTop="20dp"
+            android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:padding="24dp">
-
-                <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_login_luna" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center"
                     android:text="@string/inicio_hecho_titulo"
-                    android:textColor="@color/noche_texto"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:gravity="center"
                     android:text="@string/inicio_hecho_sub"
-                    android:textColor="@color/noche_texto_suave"
-                    android:textSize="14sp" />
+                    android:textColor="?android:textColorSecondary" />
 
-                <com.google.android.material.button.MaterialButton
+                <Button
                     android:id="@+id/btnVerDiario"
-                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="@string/inicio_ver_diario"
-                    android:textAllCaps="false" />
+                    android:text="@string/inicio_ver_diario" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
     </LinearLayout>
 </ScrollView>

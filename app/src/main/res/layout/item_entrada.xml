@@ -1,82 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta de UNA entrada en la lista del Diario (la usa EntradaAdapter). Diseño del Figma "03 · Diario" -->
+<!-- Tarjeta de UNA noche en la lista del Diario -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Tarjeta"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    android:clickable="true"
-    android:focusable="true"
-    app:cardBackgroundColor="@color/noche_superficie"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="0dp"
-    app:strokeWidth="0dp">
+    android:layout_marginBottom="12dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="12dp"
-        android:paddingBottom="14dp">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <!-- Fecha: "Lunes, 7 dic" -->
-        <TextView
-            android:id="@+id/tvFecha"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:textColor="@color/noche_texto"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/tvTarde"
-            app:layout_constraintHorizontal_bias="0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:orientation="horizontal">
 
-        <!-- Etiqueta "Tarde": solo se ve si respondió fuera de tiempo (estilo BeReal) -->
-        <TextView
-            android:id="@+id/tvTarde"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/diario_fondo_etiqueta"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="2dp"
-            android:text="@string/diario_tarde"
-            android:textColor="@color/diario_tarde_texto"
-            android:textSize="11sp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="@id/tvFecha"
-            app:layout_constraintEnd_toStartOf="@id/ivFlecha"
-            app:layout_constraintTop_toTopOf="@id/tvFecha" />
+            <TextView
+                android:id="@+id/tvFecha"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-        <!-- Flecha ">" -->
-        <ImageView
-            android:id="@+id/ivFlecha"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/diario_ic_flecha"
-            app:layout_constraintBottom_toBottomOf="@id/tvFecha"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/tvFecha" />
+            <TextView
+                android:id="@+id/tvTarde"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/diario_fondo_etiqueta"
+                android:paddingHorizontal="8dp"
+                android:text="@string/diario_tarde"
+                android:textColor="@color/diario_tarde_texto" />
+        </LinearLayout>
 
-        <!-- Ánimo de 1 a 5 estrellas (solo para mostrar, no se puede tocar) -->
         <RatingBar
             android:id="@+id/ratingAnimo"
             style="?android:attr/ratingBarStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:isIndicator="true"
             android:numStars="5"
-            android:progressBackgroundTint="@color/noche_texto_suave"
-            android:progressTint="@color/noche_secundario"
-            android:stepSize="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvFecha" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
+            android:progressTint="@color/noche_secundario" />
+    </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -6,11 +6,9 @@
     <color name="noche_secundario">#F2C66D</color>   <!-- amarillo luna -->
     <color name="noche_texto">#E8EAF6</color>
     <color name="noche_texto_suave">#9FA6C8</color>
-    <color name="negro">#000000</color>
 
     <!-- Diario y Detalle -->
     <color name="diario_tarde_fondo">#3A2C1E</color>
-    <color name="diario_tarde_borde">#5E4527</color>
     <color name="diario_tarde_texto">#F2B66D</color>
     <color name="detalle_coral">#F4A39A</color>
 </resources>

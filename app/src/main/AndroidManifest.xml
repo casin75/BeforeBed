@@ -3,7 +3,7 @@
 
     <!-- Permiso para mostrar la notificación de cada noche (se pide en tiempo de ejecución desde Android 13) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Permiso de la camara    -->
+    <!-- Permiso de la cámara (foto del día) -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
