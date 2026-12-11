@@ -10,19 +10,19 @@ Proyecto de PMDM · 2º DAM · SAFA Nuestra Señora de los Reyes · Curso 2026-2
 
 ```
 com.casin75.beforebed
-├── BeforeBedApp.kt        → crea la BD, el repositorio y las preferencias (una sola vez)
+├── BeforeBedApp.kt        → crea la base de datos y las preferencias (una sola vez)
 ├── MainActivity.kt        → contenedor de pantallas + menú inferior
-├── data/
-│   ├── model/             → Entrada, Respuesta, Pregunta, EntradaConRespuestas
-│   ├── db/                → AppDatabase, EntradaDao, PreguntaDao
-│   ├── prefs/             → PrefsManager (usuario y ajustes)
-│   └── repo/              → EntradaRepository (lo que usan las pantallas)
-├── ui/
+├── datos/                 → base de datos (Room) y preferencias
+│   ├── Entrada, Pregunta, Respuesta, EntradaConRespuestas   (tablas)
+│   ├── DiarioDao          → todas las consultas
+│   ├── BaseDatos          → crea la base de datos con las 3 preguntas
+│   └── Preferencias       → nombre y ajustes del aviso (SharedPreferences)
+├── pantallas/
 │   ├── login/             → LoginFragment
 │   ├── inicio/            → InicioFragment (preguntas, racha y foto del día)
-│   ├── diario/            → DiarioFragment, DetalleFragment, adapter/
+│   ├── diario/            → DiarioFragment, DetalleFragment, EntradaAdapter
 │   └── ajustes/           → AjustesFragment
-└── notificaciones/        → NotificacionHelper + AvisoWorker (aviso de cada noche)
+└── notificaciones/        → Avisos + AvisoWorker (aviso de cada noche)
 ```
 
 ## Reparto
@@ -55,13 +55,13 @@ git push -u origin feature/login       # y abre un Pull Request a main
 ```
 
 **Normas**
-1. Cada uno trabaja **solo en su carpeta** de `ui/` y en sus layouts.
+1. Cada uno trabaja **solo en su carpeta** de `pantallas/` y en sus layouts.
 2. Nadie hace push directo a `main`: todo por **Pull Request**, que revisa y mergea Elías.
-3. `AndroidManifest.xml`, los archivos de Gradle y `data/` **solo los toca Elías**. Si necesitas algo, pídelo.
+3. `AndroidManifest.xml`, los archivos de Gradle y `datos/` **solo los toca Elías**. Si necesitas algo, pídelo.
 4. Textos en `strings.xml` con tu prefijo: `login_`, `inicio_`, `diario_`, `detalle_`, `ajustes_`.
-5. Para leer o guardar datos usa siempre el repositorio:
+5. Para leer o guardar datos:
    ```kotlin
    val app = requireActivity().application as BeforeBedApp
-   app.repository   // entradas y preguntas
-   app.prefs        // usuario y ajustes
+   app.dao     // entradas y preguntas (base de datos)
+   app.prefs   // nombre y ajustes
    ```

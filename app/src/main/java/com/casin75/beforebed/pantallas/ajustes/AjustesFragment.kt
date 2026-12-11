@@ -1,4 +1,4 @@
-package com.casin75.beforebed.ui.ajustes
+package com.casin75.beforebed.pantallas.ajustes
 
 import android.app.TimePickerDialog
 import android.os.Bundle
@@ -11,14 +11,15 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.casin75.beforebed.BeforeBedApp
 import com.casin75.beforebed.R
-import com.casin75.beforebed.data.prefs.PrefsManager
 import com.casin75.beforebed.databinding.FragmentAjustesBinding
-import com.casin75.beforebed.notificaciones.NotificacionHelper
+import com.casin75.beforebed.datos.Preferencias
+import com.casin75.beforebed.notificaciones.Avisos
 
+// Pantalla "Ajustes": activar el aviso, elegir su hora, cambiar el nombre y probar el aviso
 class AjustesFragment : Fragment() {
 
     lateinit var binding: FragmentAjustesBinding
-    lateinit var prefs: PrefsManager
+    lateinit var prefs: Preferencias
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = FragmentAjustesBinding.inflate(inflater, container, false)
@@ -27,7 +28,6 @@ class AjustesFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         prefs = (requireActivity().application as BeforeBedApp).prefs
 
         binding.switchAvisos.isChecked = prefs.avisosActivados
@@ -39,21 +39,24 @@ class AjustesFragment : Fragment() {
         binding.btnProbar.setOnClickListener { probarAviso() }
     }
 
+    // Switch: activar o desactivar el aviso
     fun cambiarAvisos() {
         prefs.avisosActivados = binding.switchAvisos.isChecked
-        NotificacionHelper.programar(requireContext())
+        Avisos.programar(requireContext())
     }
 
+    // TimePickerDialog: elegir la hora del aviso
     fun elegirHora() {
         val dialogo = TimePickerDialog(requireContext(), { _, hora, minuto ->
             prefs.horaAviso = hora
             prefs.minutoAviso = minuto
-            NotificacionHelper.programar(requireContext())
+            Avisos.programar(requireContext())
             mostrarDatos()
         }, prefs.horaAviso, prefs.minutoAviso, true)
         dialogo.show()
     }
 
+    // AlertDialog con una caja de texto para cambiar el nombre
     fun cambiarNombre() {
         val vista = layoutInflater.inflate(R.layout.dialog_ajustes_nombre, null)
         val etNombre = vista.findViewById<EditText>(R.id.etNombre)
@@ -73,9 +76,10 @@ class AjustesFragment : Fragment() {
             .show()
     }
 
+    // Botón para ver el aviso ahora mismo
     fun probarAviso() {
-        if (NotificacionHelper.tienePermiso(requireContext())) {
-            NotificacionHelper.mostrarAviso(requireContext())
+        if (Avisos.tienePermiso(requireContext())) {
+            Avisos.mostrar(requireContext())
         } else {
             Toast.makeText(requireContext(), R.string.ajustes_sin_permiso, Toast.LENGTH_SHORT).show()
         }

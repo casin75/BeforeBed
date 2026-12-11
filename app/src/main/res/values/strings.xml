@@ -13,11 +13,9 @@
     <string name="login_titulo">Tu diario antes de dormir</string>
     <string name="login_subtitulo">Tres preguntas para cerrar el día y quedarte con lo que importa.</string>
     <string name="login_hint_nombre">Tu nombre</string>
-    <string name="login_hint_pin">PIN de 4 dígitos (opcional)</string>
     <string name="login_boton_empezar">Empezar</string>
     <string name="login_pie">Un momento para ti, cada noche.</string>
     <string name="login_error_nombre_vacio">Escribe tu nombre para continuar</string>
-    <string name="login_error_pin_invalido">El PIN debe tener 4 dígitos</string>
 
     <!-- Inicio -->
     <string name="inicio_titulo">Inicio</string>
@@ -36,15 +34,7 @@
     <string name="inicio_ver_diario">Ver en el diario</string>
     <string name="inicio_foto_titulo">Foto del día (opcional)</string>
     <string name="inicio_foto_hacer">📷 Hacer foto</string>
-    <string name="inicio_foto_repetir">Repetir foto</string>
-    <string name="inicio_foto_permiso_titulo">Permiso de cámara</string>
-    <string name="inicio_foto_permiso_explicacion">Before Bed necesita la cámara para añadir una foto a tu noche. La foto solo se guarda en tu móvil.</string>
     <string name="inicio_foto_permiso_denegado">Sin permiso de cámara no se puede hacer la foto</string>
-    <string name="inicio_foto_permiso_ajustes">Has denegado el permiso de cámara. Puedes activarlo en los ajustes del móvil.</string>
-    <string name="inicio_foto_ir_ajustes">Ir a ajustes</string>
-    <string name="inicio_foto_sin_camara">No se ha encontrado ninguna app de cámara</string>
-    <string name="inicio_continuar">Continuar</string>
-    <string name="inicio_cancelar">Cancelar</string>
     <plurals name="inicio_racha">
         <item quantity="one">%d día seguido</item>
         <item quantity="other">%d días seguidos</item>
@@ -54,12 +44,8 @@
     <string name="diario_titulo">Diario</string>
     <string name="diario_vacio">Todavía no hay entradas</string>
     <string name="diario_subtitulo">Tus noches, una a una.</string>
-    <string name="diario_sin_entradas_dia">Ese día no escribiste nada</string>
     <string name="diario_ir_a_dia">Ir a un día</string>
-    <string name="diario_ver_todo">Ver todo</string>
-    <string name="diario_filtro">Entradas del %1$s</string>
     <string name="diario_tarde">Tarde</string>
-    <string name="diario_sin_texto">(sin respuestas)</string>
 
     <!-- Detalle -->
     <string name="detalle_titulo">Detalle</string>
@@ -67,13 +53,6 @@
     <string name="detalle_animo">¿Cómo te has sentido?</string>
     <string name="detalle_atras">Volver al diario</string>
     <string name="detalle_foto">Foto de la entrada</string>
-    <string name="detalle_pregunta">Pregunta</string>
-    <string name="detalle_confirmar_titulo">¿Borrar esta entrada?</string>
-    <string name="detalle_confirmar_mensaje">La entrada del %1$s se borrará de tu diario. No podrás recuperarla.</string>
-    <string name="detalle_confirmar_borrar">Borrar</string>
-    <string name="detalle_cancelar">Cancelar</string>
-    <string name="detalle_borrada">Entrada borrada</string>
-    <string name="detalle_no_encontrada">No se ha encontrado la entrada</string>
 
     <!-- Ajustes -->
     <string name="ajustes_titulo">Ajustes</string>

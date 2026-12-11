@@ -8,7 +8,7 @@
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.casin75.beforebed.ui.login.LoginFragment"
+        android:name="com.casin75.beforebed.pantallas.login.LoginFragment"
         android:label="@string/login_titulo"
         tools:layout="@layout/fragment_login">
         <!-- Tras registrarse va a Inicio y Login desaparece de la pila (no se vuelve con "atrás") -->
@@ -21,13 +21,20 @@
 
     <fragment
         android:id="@+id/inicioFragment"
-        android:name="com.casin75.beforebed.ui.inicio.InicioFragment"
+        android:name="com.casin75.beforebed.pantallas.inicio.InicioFragment"
         android:label="@string/inicio_titulo"
-        tools:layout="@layout/fragment_inicio" />
+        tools:layout="@layout/fragment_inicio">
+        <!-- Si no hay usuario, MainActivity manda a Login (y quita Inicio de la pila) -->
+        <action
+            android:id="@+id/action_inicio_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/inicioFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/diarioFragment"
-        android:name="com.casin75.beforebed.ui.diario.DiarioFragment"
+        android:name="com.casin75.beforebed.pantallas.diario.DiarioFragment"
         android:label="@string/diario_titulo"
         tools:layout="@layout/fragment_diario">
         <action
@@ -37,7 +44,7 @@
 
     <fragment
         android:id="@+id/detalleFragment"
-        android:name="com.casin75.beforebed.ui.diario.DetalleFragment"
+        android:name="com.casin75.beforebed.pantallas.diario.DetalleFragment"
         android:label="@string/detalle_titulo"
         tools:layout="@layout/fragment_detalle">
         <argument
@@ -47,7 +54,7 @@
 
     <fragment
         android:id="@+id/ajustesFragment"
-        android:name="com.casin75.beforebed.ui.ajustes.AjustesFragment"
+        android:name="com.casin75.beforebed.pantallas.ajustes.AjustesFragment"
         android:label="@string/ajustes_titulo"
         tools:layout="@layout/fragment_ajustes" />
 
