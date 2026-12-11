@@ -19,23 +19,29 @@ com.casin75.beforebed
 │   └── repo/              → EntradaRepository (lo que usan las pantallas)
 ├── ui/
 │   ├── login/             → LoginFragment
-│   ├── inicio/            → InicioFragment
+│   ├── inicio/            → InicioFragment (preguntas, racha y foto del día)
 │   ├── diario/            → DiarioFragment, DetalleFragment, adapter/
 │   └── ajustes/           → AjustesFragment
-└── notificaciones/        → aviso de cada noche
+└── notificaciones/        → NotificacionHelper + AvisoWorker (aviso de cada noche)
 ```
 
 ## Reparto
 
-| Parte | Responsable | Rama |
-|---|---|---|
-| Estructura, base de datos, revisión y merge | Elías Ponce | `main` |
-| Login | _por asignar_ | `feature/login` |
-| Inicio (preguntas del día) | _por asignar_ | `feature/inicio` |
-| Diario + Detalle | _por asignar_ | `feature/diario` |
-| Ajustes + notificación | _por asignar_ | `feature/ajustes` |
+| Parte | Responsable | Rama | Issue |
+|---|---|---|---|
+| Estructura, base de datos, Inicio, foto del día, revisión y merge | Elías Ponce Casín (EPC) | `feature/inicio-EPC`, `feature/foto-EPC` | #18, #20 |
+| Login | Carlos Alberto Castillo (CAC) | `feature/login-CAC` | #19 |
+| Diario + Detalle | Carlos Castillo Parras (CCP) | `feature/diario-CCP` | #21 |
+| Ajustes + notificación nocturna | Manuel Poza Delgado (MPD) | `feature/ajustes-MPD` | #22 |
 
-Las tareas están en la pestaña **Issues** / **Projects** del repositorio.
+Las tareas están en la pestaña **Issues** del repositorio.
+
+## Permisos
+
+| Permiso | Dónde se pide | Para qué |
+|---|---|---|
+| `POST_NOTIFICATIONS` | Login (Android 13+) | Aviso de cada noche |
+| `CAMERA` | Inicio, al pulsar "Hacer foto" | Foto del día (con FileProvider) |
 
 ## Cómo trabajar
 
