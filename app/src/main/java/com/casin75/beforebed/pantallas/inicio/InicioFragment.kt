@@ -187,13 +187,20 @@ class InicioFragment : Fragment() {
             return
         }
 
-        // Estilo BeReal: si responde más de 1 hora después del aviso, llega "tarde".
-        // Una noche olvidada siempre cuenta como "tarde".
+        // Estilo BeReal: hay 1 hora para responder desde la hora del aviso de HOY.
+        // Antes del aviso o dentro de esa hora = a tiempo. Más tarde = "tarde".
         val ahora = momento()
-        val ultimoAviso = app.prefs.ultimoAviso
-        var aTiempo = ultimoAviso == 0L || ahora - ultimoAviso <= 60 * 60 * 1000
+        val horaAviso = Calendar.getInstance()
+        horaAviso.set(Calendar.HOUR_OF_DAY, app.prefs.horaAviso)
+        horaAviso.set(Calendar.MINUTE, app.prefs.minutoAviso)
+        horaAviso.set(Calendar.SECOND, 0)
+        var aTiempo = ahora <= horaAviso.timeInMillis + 60 * 60 * 1000
+
+        if (!app.prefs.avisosActivados) {
+            aTiempo = true    // sin avisos no hay hora límite
+        }
         if (diasAtras > 0) {
-            aTiempo = false
+            aTiempo = false   // una noche olvidada siempre cuenta como "tarde"
         }
 
         lifecycleScope.launch {
