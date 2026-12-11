@@ -62,4 +62,14 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="@string/ajustes_probar" />
+
+    <!-- Cerrar sesión (en rojo) -->
+    <Button
+        android:id="@+id/btnCerrarSesion"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/ajustes_cerrar_sesion"
+        android:textColor="@color/rojo" />
 </LinearLayout>
